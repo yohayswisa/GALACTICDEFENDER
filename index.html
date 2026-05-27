@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Galactic Defender - UPDATE 10.5</title>
+    <title>Galactic Defender - UPDATE 11.0</title>
     <style>
         * { box-sizing: border-box; user-select: none; }
         body { 
@@ -235,20 +235,39 @@
         .pause-quick-toggle.music-on { background: #ff66ff; }
         .pause-quick-toggle:after { content: ""; position: absolute; width: 14px; height: 14px; background: #fff; border-radius: 50%; top: 2px; left: 2px; transition: 0.2s; }
         .pause-quick-toggle.on:after, .pause-quick-toggle.music-on:after { left: 20px; }
+        .hub-title { animation: hubTitleGlow 3s ease-in-out infinite; }
+@keyframes hubTitleGlow { 0%,100% { text-shadow: 0 0 20px #00d2ff, 0 0 40px #00d2ff; } 50% { text-shadow: 0 0 30px #00d2ff, 0 0 60px #00d2ff, 0 0 80px #0066ff; } }
+.hub-btn-hero { background: linear-gradient(135deg, #00d2ff, #00ffaa); color: #000; font-size: 20px; padding: 14px 40px; border: none; border-radius: 30px; font-weight: 900; cursor: pointer; margin: 8px; transition: 0.3s; box-shadow: 0 0 20px rgba(0,210,255,0.5); animation: heroBtnPulse 2s ease-in-out infinite; }
+.hub-btn-hero:hover { transform: scale(1.08); box-shadow: 0 0 30px rgba(0,255,170,0.7); }
+@keyframes heroBtnPulse { 0%,100% { box-shadow: 0 0 20px rgba(0,210,255,0.5); } 50% { box-shadow: 0 0 30px rgba(0,255,170,0.8); } }
+.hub-stat-card { background: rgba(0,0,0,0.6); border-radius: 12px; padding: 8px 14px; display: flex; align-items: center; gap: 8px; border-left: 3px solid; }
+.hub-stat-card.stat-record { border-left-color: gold; }
+.hub-stat-card.stat-credits { border-left-color: #00ffaa; }
+.hub-stat-card.stat-gems { border-left-color: #ff66ff; }
+.hub-stat-card.stat-kills { border-left-color: #ff4444; }
+.hub-stat-card.stat-skin { border-left-color: #ffaa00; }
+.hub-section { background: rgba(0,0,0,0.4); border-radius: 15px; padding: 15px; margin: 10px auto; width: 90%; max-width: 450px; }
+.hub-divider { width: 60%; height: 1px; background: linear-gradient(90deg, transparent, #00d2ff, transparent); margin: 15px auto; }
+.hub-btn { background: rgba(0,30,60,0.7); color: #fff; border: 1px solid #00d2ff; padding: 10px 24px; border-radius: 25px; font-weight: bold; cursor: pointer; margin: 5px; font-size: 14px; transition: 0.3s; }
+.hub-btn:hover { background: rgba(0,80,120,0.9); transform: scale(1.05); box-shadow: 0 0 10px rgba(0,210,255,0.4); }
+.hub-btn-reward { background: linear-gradient(45deg, #ffaa00, #ff6600); border: none; color: #fff; padding: 10px 24px; border-radius: 25px; font-weight: bold; cursor: pointer; margin: 5px; font-size: 14px; transition: 0.3s; }
+.hub-btn-reward:hover { transform: scale(1.05); }
+.hub-version-badge { display: inline-block; background: linear-gradient(135deg, #ff66ff, #8e44ad); border-radius: 15px; padding: 3px 15px; font-size: 12px; font-weight: bold; animation: versionPulse 3s ease-in-out infinite; }
+@keyframes versionPulse { 0%,100% { box-shadow: 0 0 5px #ff66ff; } 50% { box-shadow: 0 0 15px #ff66ff; } }
     </style>
 </head>
 <body>
 <div id="loader-init" class="loader-overlay">
     <div class="loader-content">
-        <h1 style="color:#00d2ff;letter-spacing:2px;font-size:1.5rem;">WARP INITIATED</h1>
-        <p style="color:#00ffaa;font-size:9px;">CALIBRATING...</p>
+        <h1 style="color:#00d2ff;letter-spacing:2px;font-size:1.5rem;" data-i18n="warp_initiated">WARP INITIATED</h1>
+        <p style="color:#00ffaa;font-size:9px;" data-i18n="calibrating">CALIBRATING...</p>
         <div class="p-bar-outer"><div id="init-fill" class="p-bar-inner"></div></div>
     </div>
 </div>
 <div id="loader-death" class="loader-overlay" style="display:none;">
     <div class="loader-content">
-        <h1 style="color:#ff0044;letter-spacing:2px;font-size:1.5rem;">CORE FAILURE</h1>
-        <p style="color:#aaa;font-size:9px;">RESTORING...</p>
+        <h1 style="color:#ff0044;letter-spacing:2px;font-size:1.5rem;" data-i18n="core_failure">CORE FAILURE</h1>
+        <p style="color:#aaa;font-size:9px;" data-i18n="restoring">RESTORING...</p>
         <div class="p-bar-outer"><div id="death-fill" class="p-bar-inner" style="background:#ff0044;"></div></div>
     </div>
 </div>
@@ -264,40 +283,44 @@
 
 <!-- MAIN HUB -->
 <div id="main-hub" class="overlay">
-    <h1 style="font-size:48px;margin-bottom:5px;text-shadow:0 0 20px #00d2ff;">✨ GALACTIC DEFENDER ✨</h1>
-    <p style="color:#ff66ff;margin-bottom:20px;">UPDATE 10.5</p>
-    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:15px;margin:20px;">
-        <button class="btn" style="font-size:16px;padding:12px 30px;" onclick="openGameSelect()">🎮 SELECT GAME</button>
-        <button class="btn" style="font-size:16px;padding:12px 30px;border-color:#00ffaa;" onclick="openUpdateLog()">📜 UPDATE LOG</button>
-        <button class="btn" style="font-size:16px;padding:12px 30px;border-color:#00d2ff;" onclick="openTutorial()">🎮 HOW TO PLAY</button>
-        <button class="daily-reward-btn" onclick="claimDailyReward()">🎁 DAILY REWARD</button>
+    <h1 class="hub-title" style="font-size:52px;margin-bottom:5px;color:#00d2ff;">✨ GALACTIC DEFENDER ✨</h1>
+    <div class="hub-version-badge">UPDATE 11.0</div>
+    <div class="hub-divider"></div>
+    <div style="margin:15px 0;">
+        <button class="hub-btn-hero" onclick="openGameSelect()">🚀 PLAY NOW</button>
     </div>
-    <div class="start-stats" style="background:rgba(0,0,0,0.6);border-radius:20px;padding:15px;margin:10px auto;width:90%;max-width:400px;">
-        <div style="font-size:14px;">🏆 RECORD: <span id="hub-hi" style="color:gold">0</span></div>
-        <div style="font-size:14px;">💰 CREDITS: <span id="hub-coins" style="color:#00ffaa">0</span></div>
-        <div style="font-size:14px;">💎 GEMSTONES: <span id="hub-gems" style="color:#ff66ff">0</span></div>
-        <div style="font-size:14px;">💀 KILLS: <span id="hub-kills" style="color:#ff4444">0</span></div>
-        <div style="font-size:14px;">🌟 SKIN: <span id="hub-skin" style="color:gold">LOCKED</span></div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:10px;">
+        <button class="hub-btn" onclick="openUpdateLog()">📜 UPDATE LOG</button>
+        <button class="hub-btn" onclick="openTutorial()">🎮 HOW TO PLAY</button>
+        <button class="hub-btn-reward" onclick="claimDailyReward()">🎁 DAILY REWARD</button>
+    </div>
+    <div class="hub-divider"></div>
+    <div class="hub-section">
+        <div class="hub-stat-card stat-record" style="margin:5px 0;font-size:14px;"><span>🏆</span> RECORD: <span id="hub-hi" style="color:gold;margin-left:auto;">0</span></div>
+        <div class="hub-stat-card stat-credits" style="margin:5px 0;font-size:14px;"><span>💰</span> CREDITS: <span id="hub-coins" style="color:#00ffaa;margin-left:auto;">0</span></div>
+        <div class="hub-stat-card stat-gems" style="margin:5px 0;font-size:14px;"><span>💎</span> GEMSTONES: <span id="hub-gems" style="color:#ff66ff;margin-left:auto;">0</span></div>
+        <div class="hub-stat-card stat-kills" style="margin:5px 0;font-size:14px;"><span>💀</span> KILLS: <span id="hub-kills" style="color:#ff4444;margin-left:auto;">0</span></div>
+        <div class="hub-stat-card stat-skin" style="margin:5px 0;font-size:14px;"><span>🌟</span> SKIN: <span id="hub-skin" style="color:gold;margin-left:auto;">LOCKED</span></div>
         <div id="hub-skin-progress-bar" style="width:100%;height:6px;background:#333;border-radius:3px;margin:8px auto;overflow:hidden;"><div id="hub-skin-progress-fill" style="height:100%;width:0%;background:linear-gradient(90deg,gold,#ffcc44);transition:width 0.3s;"></div></div>
         <div id="hub-skin-percent" style="font-size:10px;color:#aaa;">0/40 ACHIEVEMENTS</div>
     </div>
-    <div class="stats-panel" style="width:90%;max-width:400px;margin:10px auto;">
-        <div>🎯 CRITICAL HITS: <span id="stat-crits">0</span> (<span id="stat-crit-rate">15</span>%)</div>
-        <div>💥 TOTAL DAMAGE: <span id="stat-damage">0</span></div>
+    <div class="stats-panel" style="width:90%;max-width:450px;margin:10px auto;">
+        <div>🎯 CRITS: <span id="stat-crits">0</span> (<span id="stat-crit-rate">15</span>%)</div>
+        <div>💥 DAMAGE: <span id="stat-damage">0</span></div>
         <div>⚡ OVERDRIVES: <span id="stat-od">0</span></div>
-        <div>💀 BOSSES SLAIN: <span id="stat-bosses">0</span></div>
+        <div>💀 BOSSES: <span id="stat-bosses">0</span></div>
     </div>
-    <div style="margin-top:20px;padding:15px;background:rgba(0,0,0,0.4);border-radius:15px;width:90%;max-width:500px;">
-        <h3 style="color:#ffaa00;">📋 DAILY MISSIONS</h3>
+    <div class="hub-section">
+        <h3 style="color:#ffaa00;margin-bottom:8px;">📋 DAILY MISSIONS</h3>
         <div id="daily-missions-container"></div>
     </div>
-    <div style="margin-top:20px;padding:15px;background:rgba(0,0,0,0.4);border-radius:15px;width:90%;max-width:500px;margin-bottom:30px;">
-        <h3 style="color:#00d2ff;">📋 GAME INFO</h3>
-        <p style="font-size:12px;color:#ccc;"><strong>🚀 GALACTIC DEFENDER:</strong> משחק יריות בחלל עם בוסים, אירועים מיוחדים, מערכת שדרוגים, הישגים ועוד! הגן על החללית שלך והשמד את כל האויבים.</p>
-        <p style="font-size:12px;color:#ccc;margin-top:8px;"><strong>❓ GAME 2 (COMING SOON):</strong> המשחק השני נמצא בשלבי פיתוח מתקדמים! צפוי לצאת בקרוב עם מכניקות חדשות ומרגשות. הישארו מעודכנים!</p>
-        <p style="font-size:11px;color:#ffaa00;margin-top:8px;">✨ עדכון 10.5 - 2 אירועים חדשים + 15 הישגים + כפתור הגדרות + QOL!</p>
+    <div class="hub-section" style="margin-bottom:30px;">
+        <h3 style="color:#00d2ff;margin-bottom:8px;">📋 GAME INFO</h3>
+        <p id="game-info-text" style="font-size:12px;color:#ccc;"><strong>🚀 GALACTIC DEFENDER:</strong> Space shooter with bosses, special events, upgrade system, achievements and more! Defend your ship and destroy all enemies.</p>
+        <p id="game2-info-text" style="font-size:12px;color:#ccc;margin-top:8px;"><strong>❓ GAME 2 (COMING SOON):</strong> The second game is in advanced development! Expected soon with new and exciting mechanics. Stay tuned!</p>
+        <p id="update-info-text" style="font-size:11px;color:#ffaa00;margin-top:8px;">✨ Update 11.0 - Language System + Hub Redesign + Space Treasure Event + QOL!</p>
     </div>
-    <div style="margin-top:15px;margin-bottom:30px;color:#666;font-size:9px;">© Galactic Defender - All Rights Reserved</div>
+    <div style="color:#666;font-size:9px;margin-bottom:30px;">© Galactic Defender - All Rights Reserved</div>
 </div>
 
 <div id="game-select-screen" class="overlay">
@@ -323,45 +346,53 @@
 
 <!-- SETTINGS SCREEN (with Volume Sliders) -->
 <div id="settings-screen" class="overlay">
-    <h2 style="color:#00ffaa;">⚙️ SETTINGS</h2>
+    <h2 style="color:#00ffaa;" data-i18n="settings">⚙️ SETTINGS</h2>
     <div class="settings-option">
-        <span>🔔 NOTIFICATIONS</span>
+        <span data-i18n="notifications">🔔 NOTIFICATIONS</span>
         <div id="setting-notifications" class="settings-toggle on" onclick="toggleSetting('notifications')"></div>
     </div>
     <div class="settings-option" style="flex-direction:column;align-items:stretch;gap:6px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;"><span>🔊 SFX VOLUME</span><span id="sfx-vol-display" style="color:#00ffaa;font-size:11px;">80%</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span data-i18n="sfx_volume">🔊 SFX VOLUME</span><span id="sfx-vol-display" style="color:#00ffaa;font-size:11px;">80%</span></div>
         <input type="range" id="sfx-volume-slider" class="volume-slider" min="0" max="100" value="80" oninput="updateSfxVolume(this.value)">
     </div>
     <div class="settings-option" style="flex-direction:column;align-items:stretch;gap:6px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;"><span>🎵 MUSIC VOLUME</span><span id="music-vol-display" style="color:#ff66ff;font-size:11px;">50%</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span data-i18n="music_volume">🎵 MUSIC VOLUME</span><span id="music-vol-display" style="color:#ff66ff;font-size:11px;">50%</span></div>
         <input type="range" id="music-volume-slider" class="volume-slider" min="0" max="100" value="50" oninput="updateMusicVolume(this.value)" style="accent-color:#ff66ff;">
     </div>
     <div class="settings-option">
-        <span>📳 SCREEN SHAKE</span>
+        <span data-i18n="screen_shake">📳 SCREEN SHAKE</span>
         <div id="setting-shake" class="settings-toggle on" onclick="toggleSetting('shake')"></div>
     </div>
     <div class="settings-option">
-        <span>🔫 AUTO FIRE</span>
+        <span data-i18n="auto_fire">🔫 AUTO FIRE</span>
         <div id="setting-autofire" class="settings-toggle" onclick="toggleSetting('autoFire')"></div>
     </div>
     <div class="settings-option">
-        <span>📊 SHOW FPS</span>
+        <span data-i18n="show_fps">📊 SHOW FPS</span>
         <div id="setting-showfps" class="settings-toggle" onclick="toggleSetting('showFPS')"></div>
     </div>
     <div class="settings-option">
-        <span>🎨 GRAPHICS QUALITY</span>
+        <span data-i18n="graphics_quality">🎨 GRAPHICS QUALITY</span>
         <div style="display:flex;gap:10px;">
-            <button class="btn" style="padding:4px 12px;" onclick="setGraphicsQuality('low')">LOW</button>
-            <button class="btn" style="padding:4px 12px;" onclick="setGraphicsQuality('medium')">MED</button>
-            <button class="btn" style="padding:4px 12px;" onclick="setGraphicsQuality('high')">HIGH</button>
+            <button class="btn" style="padding:4px 12px;" onclick="setGraphicsQuality('low')" data-i18n="low">LOW</button>
+            <button class="btn" style="padding:4px 12px;" onclick="setGraphicsQuality('medium')" data-i18n="medium">MED</button>
+            <button class="btn" style="padding:4px 12px;" onclick="setGraphicsQuality('high')" data-i18n="high">HIGH</button>
         </div>
     </div>
     <div class="settings-option">
-        <span>🎯 CRITICAL HIT CHANCE</span>
+        <span data-i18n="crit_chance">🎯 CRITICAL HIT CHANCE</span>
         <span><span id="crit-chance-display">15</span>%</span>
     </div>
+    <div class="settings-option">
+        <span data-i18n="language">🌐 LANGUAGE</span>
+        <div style="display:flex;gap:6px;">
+            <button class="btn" style="padding:4px 12px;" onclick="setLanguage('en')">EN</button>
+            <button class="btn" style="padding:4px 12px;" onclick="setLanguage('he')">עב</button>
+            <button class="btn" style="padding:4px 12px;" onclick="setLanguage('ru')">РУ</button>
+        </div>
+    </div>
     <div class="controls-section">
-        <h3>🎮 CONTROLS</h3>
+        <h3 data-i18n="controls">🎮 CONTROLS</h3>
         <div class="control-row"><span>Pause</span><span class="control-key">ESC</span></div>
         <div class="control-row"><span>Bomb</span><span class="control-key">Q</span></div>
         <div class="control-row"><span>Overdrive</span><span class="control-key">O</span></div>
@@ -373,7 +404,7 @@
 </div>
 
 <div id="update-log-screen" class="overlay">
-    <h1 style="color:#00ffaa;">📜 UPDATE LOG</h1>
+    <h2 style="color:#00ffaa;" data-i18n="update_log">📜 UPDATE LOG</h2>
     <div id="update-log-container" style="width:90%;max-width:600px;margin:10px auto;text-align:right;"></div>
     <button class="btn" onclick="backToHub()" style="margin-bottom:30px;">← BACK TO HUB</button>
 </div>
@@ -530,7 +561,7 @@
 </div>
 
 <div id="pause-screen" class="overlay">
-    <h2 style="color:#00d2ff;">PAUSED</h2>
+    <h2 style="color:#00d2ff;" data-i18n="paused">PAUSED</h2>
     <button class="btn" onclick="togglePause()">▶ RESUME (ESC)</button>
     <button class="btn" style="border-color:#00ffaa;" onclick="openPauseSettings()">⚙️ SETTINGS</button>
     <button class="btn" style="border-color:#ff0044;" onclick="quitToMenu()">MAIN MENU</button>
@@ -543,10 +574,10 @@
     <div style="font-size:9px;color:#666;margin-top:10px;">Press ESC to resume</div>
 </div>
 <div id="game-over" class="overlay">
-    <h1 style="color:#ff0044;font-size:1.8rem;">MISSION ENDED</h1>
+    <h1 style="color:#ff0044;font-size:1.8rem;" data-i18n="mission_ended">MISSION ENDED</h1>
     <div id="final-stats" style="font-size:12px;margin-bottom:12px;"></div>
-    <button class="btn" onclick="triggerReboot()">RE-INITIALIZE</button>
-    <button class="btn" onclick="quitToMenu()">MAIN MENU</button>
+    <button class="btn" onclick="triggerReboot()" data-i18n="re_initialize">RE-INITIALIZE</button>
+    <button class="btn" onclick="quitToMenu()" data-i18n="main_menu">MAIN MENU</button>
 </div>
 
 <canvas id="gameCanvas"></canvas>
@@ -566,6 +597,350 @@
 <canvas id="crosshair"></canvas>
 
 <script>
+// ============================================
+// INTERNATIONALIZATION SYSTEM
+// ============================================
+const TRANSLATIONS = {
+    en: {
+        title: "GALACTIC DEFENDER",
+        play_now: "PLAY NOW",
+        update_log: "UPDATE LOG",
+        how_to_play: "HOW TO PLAY",
+        daily_reward: "DAILY REWARD",
+        settings: "SETTINGS",
+        achievements: "ACHIEVEMENTS",
+        shop: "TECH HANGAR",
+        lootboxes: "LOOTBOXES",
+        skins: "SKIN COLLECTION",
+        events: "EVENT LIST",
+        record: "RECORD",
+        credits: "CREDITS",
+        gemstones: "GEMSTONES",
+        kills: "KILLS",
+        skin: "SKIN",
+        locked: "LOCKED",
+        unlocked: "UNLOCKED",
+        engage: "ENGAGE",
+        upgrades: "UPGRADES",
+        resume: "RESUME",
+        main_menu: "MAIN MENU",
+        paused: "PAUSED",
+        mission_ended: "MISSION ENDED",
+        re_initialize: "RE-INITIALIZE",
+        notifications: "NOTIFICATIONS",
+        sfx_volume: "SFX VOLUME",
+        music_volume: "MUSIC VOLUME",
+        screen_shake: "SCREEN SHAKE",
+        auto_fire: "AUTO FIRE",
+        show_fps: "SHOW FPS",
+        graphics_quality: "GRAPHICS QUALITY",
+        crit_chance: "CRITICAL HIT CHANCE",
+        controls: "CONTROLS",
+        language: "LANGUAGE",
+        low: "LOW",
+        medium: "MED",
+        high: "HIGH",
+        back: "BACK",
+        select_game: "SELECT GAME",
+        coming_soon: "COMING SOON",
+        game_info: "GAME INFO",
+        daily_missions: "DAILY MISSIONS",
+        score: "SCORE",
+        rank: "RANK",
+        wave: "WAVE",
+        hp: "HP",
+        xp: "XP",
+        od: "OD",
+        bomb: "BOMB",
+        overdrive: "OVERDRIVE",
+        pause: "Pause",
+        shoot: "Shoot",
+        move_ship: "Move Ship",
+        abilities: "Abilities",
+        boss: "BOSS",
+        guardian: "GUARDIAN",
+        critical_hits: "CRITICAL HITS",
+        total_damage: "TOTAL DAMAGE",
+        overdrives: "OVERDRIVES",
+        bosses_slain: "BOSSES SLAIN",
+        game_info_desc: "Space shooter with bosses, special events, upgrade system, achievements and more! Defend your ship and destroy all enemies.",
+        game2_desc: "The second game is in advanced development! Expected soon with new and exciting mechanics.",
+        update_info: "Update 11.0 - Language System + Hub Redesign + Space Treasure Event + QOL!",
+        classic_game_desc: "The classic game! Shooting, bosses, events and achievements",
+        press_to_play: "Press to play",
+        weapons: "Weapons",
+        shields: "Shields",
+        special_abilities: "Special Abilities",
+        reset_upgrades: "RESET UPGRADES (Refund)",
+        completed: "COMPLETED",
+        new_event: "NEW!",
+        space_treasure: "SPACE TREASURE",
+        space_treasure_desc: "Treasure ships warp in dropping valuable loot! Collect before they drift away!",
+        confirm_reset_msg: "This will reset ALL upgrades and refund your credits. Are you sure?",
+        confirm_reset: "CONFIRM RESET",
+        cancel: "CANCEL",
+        warp_initiated: "WARP INITIATED",
+        calibrating: "CALIBRATING...",
+        core_failure: "CORE FAILURE",
+        restoring: "RESTORING...",
+        ascension: "ASCENSION",
+        endless_mode: "ENDLESS MODE",
+        yes_ascend: "YES, ASCEND",
+        all: "ALL",
+        easy: "EASY",
+        hard: "HARD",
+        extreme: "EXTREME",
+        mythic: "MYTHIC",
+        unlocked_count: "UNLOCKED",
+        saving: "SAVED",
+        lootbox_common: "COMMON LOOTBOX",
+        lootbox_rare: "RARE LOOTBOX",
+        lootbox_epic: "EPIC LOOTBOX",
+        lootbox_legendary: "LEGENDARY LOOTBOX",
+        lootbox_mythic: "MYTHIC LOOTBOX",
+        lootbox_ultra: "ULTRA MYTHIC BOX",
+        buy_rewards: "BUY INDIVIDUAL REWARDS",
+        your_gemstones: "YOUR GEMSTONES"
+    },
+    he: {
+        title: "GALACTIC DEFENDER",
+        play_now: "שחק עכשיו",
+        update_log: "יומן עדכונים",
+        how_to_play: "איך משחקים",
+        daily_reward: "פרס יומי",
+        settings: "הגדרות",
+        achievements: "הישגים",
+        shop: "האנגר טכני",
+        lootboxes: "תיבות שלל",
+        skins: "אוסף סקינים",
+        events: "רשימת אירועים",
+        record: "שיא",
+        credits: "קרדיטים",
+        gemstones: "אבני חן",
+        kills: "הריגות",
+        skin: "סקין",
+        locked: "נעול",
+        unlocked: "פתוח",
+        engage: "התחל",
+        upgrades: "שדרוגים",
+        resume: "המשך",
+        main_menu: "תפריט ראשי",
+        paused: "מושהה",
+        mission_ended: "המשימה הסתיימה",
+        re_initialize: "אתחול מחדש",
+        notifications: "התראות",
+        sfx_volume: "עוצמת אפקטים",
+        music_volume: "עוצמת מוזיקה",
+        screen_shake: "רעד מסך",
+        auto_fire: "ירי אוטומטי",
+        show_fps: "הצג FPS",
+        graphics_quality: "איכות גרפיקה",
+        crit_chance: "סיכוי פגיעה קריטית",
+        controls: "שליטה",
+        language: "שפה",
+        low: "נמוך",
+        medium: "בינוני",
+        high: "גבוה",
+        back: "חזרה",
+        select_game: "בחר משחק",
+        coming_soon: "בקרוב",
+        game_info: "מידע על המשחק",
+        daily_missions: "משימות יומיות",
+        score: "ניקוד",
+        rank: "דרגה",
+        wave: "גל",
+        hp: "חיים",
+        xp: "ניסיון",
+        od: "אוברדרייב",
+        bomb: "פצצה",
+        overdrive: "אוברדרייב",
+        pause: "השהה",
+        shoot: "ירה",
+        move_ship: "הזז חללית",
+        abilities: "יכולות",
+        boss: "בוס",
+        guardian: "שומר",
+        critical_hits: "פגיעות קריטיות",
+        total_damage: "נזק כולל",
+        overdrives: "אוברדרייבים",
+        bosses_slain: "בוסים הובסו",
+        game_info_desc: "משחק יריות בחלל עם בוסים, אירועים מיוחדים, מערכת שדרוגים, הישגים ועוד! הגן על החללית שלך והשמד את כל האויבים.",
+        game2_desc: "המשחק השני נמצא בשלבי פיתוח מתקדמים! צפוי לצאת בקרוב עם מכניקות חדשות ומרגשות.",
+        update_info: "עדכון 11.0 - מערכת שפות + עיצוב חדש של מסך הבית + אירוע אוצר חלל + שיפורי QOL!",
+        classic_game_desc: "המשחק הקלאסי! יריות, בוסים, אירועים והישגים",
+        press_to_play: "לחץ כדי לשחק",
+        weapons: "נשקים",
+        shields: "מגנים",
+        special_abilities: "יכולות מיוחדות",
+        reset_upgrades: "איפוס שדרוגים (החזר)",
+        completed: "הושלם",
+        new_event: "חדש!",
+        space_treasure: "אוצר חלל",
+        space_treasure_desc: "ספינות אוצר משתגרות ומפילות שלל יקר! אסוף לפני שהן נעלמות!",
+        confirm_reset_msg: "זה יאפס את כל השדרוגים ויחזיר את הקרדיטים שלך. האם אתה בטוח?",
+        confirm_reset: "אשר איפוס",
+        cancel: "ביטול",
+        warp_initiated: "מיקום הופעל",
+        calibrating: "מכייל...",
+        core_failure: "כשל ליבה",
+        restoring: "משחזר...",
+        ascension: "האצה",
+        endless_mode: "מצב אינסופי",
+        yes_ascend: "כן, האץ",
+        all: "הכל",
+        easy: "קל",
+        hard: "קשה",
+        extreme: "קיצוני",
+        mythic: "מיתי",
+        unlocked_count: "פתוחים",
+        saving: "נשמר",
+        lootbox_common: "תיבת שלל רגילה",
+        lootbox_rare: "תיבת שלל נדירה",
+        lootbox_epic: "תיבת שלל אפית",
+        lootbox_legendary: "תיבת שלל אגדית",
+        lootbox_mythic: "תיבת שלל מיתית",
+        lootbox_ultra: "תיבת אולטרה מיתית",
+        buy_rewards: "קנה פרסים בודדים",
+        your_gemstones: "האבנים שלך"
+    },
+    ru: {
+        title: "GALACTIC DEFENDER",
+        play_now: "ИГРАТЬ",
+        update_log: "Журнал обновлений",
+        how_to_play: "Как играть",
+        daily_reward: "Ежедневная награда",
+        settings: "Настройки",
+        achievements: "Достижения",
+        shop: "Технический ангар",
+        lootboxes: "Лутбоксы",
+        skins: "Коллекция скинов",
+        events: "Список событий",
+        record: "Рекорд",
+        credits: "Кредиты",
+        gemstones: "Самоцветы",
+        kills: "Убийства",
+        skin: "Скин",
+        locked: "Заблокирован",
+        unlocked: "Разблокирован",
+        engage: "В бой",
+        upgrades: "Улучшения",
+        resume: "Продолжить",
+        main_menu: "Главное меню",
+        paused: "Пауза",
+        mission_ended: "Миссия окончена",
+        re_initialize: "Перезапуск",
+        notifications: "Уведомления",
+        sfx_volume: "Громкость эффектов",
+        music_volume: "Громкость музыки",
+        screen_shake: "Тряска экрана",
+        auto_fire: "Авто-огонь",
+        show_fps: "Показать FPS",
+        graphics_quality: "Качество графики",
+        crit_chance: "Шанс критического удара",
+        controls: "Управление",
+        language: "Язык",
+        low: "Низкое",
+        medium: "Среднее",
+        high: "Высокое",
+        back: "Назад",
+        select_game: "Выбрать игру",
+        coming_soon: "Скоро",
+        game_info: "Информация",
+        daily_missions: "Ежедневные задания",
+        score: "Счёт",
+        rank: "Ранг",
+        wave: "Волна",
+        hp: "Здоровье",
+        xp: "Опыт",
+        od: "Овердрайв",
+        bomb: "Бомба",
+        overdrive: "Овердрайв",
+        pause: "Пауза",
+        shoot: "Стрелять",
+        move_ship: "Двигать корабль",
+        abilities: "Способности",
+        boss: "Босс",
+        guardian: "Страж",
+        critical_hits: "Критические попадания",
+        total_damage: "Общий урон",
+        overdrives: "Овердрайвы",
+        bosses_slain: "Боссов убито",
+        game_info_desc: "Космический шутер с боссами, особыми событиями, системой улучшений, достижениями и многим другим! Защищайте свой корабль и уничтожайте всех врагов.",
+        game2_desc: "Вторая игра находится в продвинутой разработке! Ожидайте скоро новые захватывающие механики.",
+        update_info: "Обновление 11.0 - Система языков + Редизайн главного меню + Событие Космическое Сокровище + Улучшения!",
+        classic_game_desc: "Классическая игра! Стрельба, боссы, события и достижения",
+        press_to_play: "Нажмите чтобы играть",
+        weapons: "Оружие",
+        shields: "Щиты",
+        special_abilities: "Особые способности",
+        reset_upgrades: "Сбросить улучшения (Возврат)",
+        completed: "Выполнено",
+        new_event: "Новинка!",
+        space_treasure: "Космическое Сокровище",
+        space_treasure_desc: "Корабли с сокровищами появляются и сбрасывают ценную добычу! Собирайте пока не уплыли!",
+        confirm_reset_msg: "Это сбросит ВСЕ улучшения и вернёт кредиты. Вы уверены?",
+        confirm_reset: "Подтвердить сброс",
+        cancel: "Отмена",
+        warp_initiated: "Варп инициирован",
+        calibrating: "Калибровка...",
+        core_failure: "Отказ ядра",
+        restoring: "Восстановление...",
+        ascension: "Вознесение",
+        endless_mode: "Бесконечный режим",
+        yes_ascend: "Да, Вознестись",
+        all: "Все",
+        easy: "Легко",
+        hard: "Сложно",
+        extreme: "Экстремально",
+        mythic: "Мифический",
+        unlocked_count: "Разблокировано",
+        saving: "Сохранено",
+        lootbox_common: "Обычный лутбокс",
+        lootbox_rare: "Редкий лутбокс",
+        lootbox_epic: "Эпический лутбокс",
+        lootbox_legendary: "Легендарный лутбокс",
+        lootbox_mythic: "Мифический лутбокс",
+        lootbox_ultra: "Ультра Мифический",
+        buy_rewards: "Купить награды отдельно",
+        your_gemstones: "Ваши самоцветы"
+    }
+};
+
+function t(key){
+    const lang = settings.language || 'en';
+    return (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) || (TRANSLATIONS['en'] && TRANSLATIONS['en'][key]) || key;
+}
+
+function setLanguage(lang){
+    settings.language = lang;
+    localStorage.setItem('gameLanguage', lang);
+    applyLanguage();
+    document.querySelectorAll('.settings-option:last-of-type .btn').forEach(b => b.style.borderColor = '#00d2ff');
+}
+
+function applyLanguage(){
+    const lang = settings.language || 'en';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'he') ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if(key) el.textContent = t(key);
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if(key) el.innerHTML = t(key);
+    });
+    if(document.getElementById('game-info-text')) document.getElementById('game-info-text').innerHTML = '<strong>🚀 GALACTIC DEFENDER:</strong> ' + t('game_info_desc');
+    if(document.getElementById('game2-info-text')) document.getElementById('game2-info-text').innerHTML = '<strong>❓ GAME 2 (COMING SOON):</strong> ' + t('game2_desc');
+    if(document.getElementById('update-info-text')) document.getElementById('update-info-text').textContent = '✨ ' + t('update_info');
+    if(typeof updateHubUI === 'function') updateHubUI();
+    if(typeof updateMainMenuUI === 'function') updateMainMenuUI();
+    if(typeof updateAchievementsUI === 'function') updateAchievementsUI();
+    if(typeof updateEventsUI === 'function') updateEventsUI();
+    if(typeof updateShopUI === 'function') updateShopUI();
+    if(typeof updateDailyMissionsUI === 'function') updateDailyMissionsUI();
+}
+
 // ============================================
 // MUSIC SYSTEM - Background Music
 // ============================================
@@ -750,7 +1125,8 @@ let settings = {
     autoFire: localStorage.getItem('autoFireEnabled') === 'true',
     sfxVolume: parseInt(localStorage.getItem('sfxVolume')) || 80,
     musicVolume: parseInt(localStorage.getItem('musicVolume')) || 50,
-    showFPS: localStorage.getItem('showFPSEnabled') === 'true'
+    showFPS: localStorage.getItem('showFPSEnabled') === 'true',
+    language: localStorage.getItem('gameLanguage') || 'en'
 };
 
 function initSettingsUI(){
@@ -1356,6 +1732,31 @@ function updateAbilityButtons(){
 // ============================================
 let updateLogData = [
     {
+        version: 'v11.0',
+        date: new Date().toLocaleDateString(),
+        changes: [
+            'LANGUAGE SYSTEM! English, Hebrew, Russian!',
+            'Main Hub UI completely redesigned!',
+            'NEW EVENT: Space Treasure (45% every 9 waves)!',
+            'Auto-Fire toggle',
+            'Volume sliders for SFX and Music',
+            'Enhanced Pause Screen with quick settings',
+            'Floating Damage Numbers',
+            'Enemy Health Bars',
+            'Boss HP Bar repositioned below HUD',
+            'Wave Progress Bar',
+            'Tutorial/How To Play overlay',
+            'FPS Counter toggle',
+            'Save Progress Indicator',
+            'Safe Reset Confirmation dialog',
+            'Achievements Menu upgrade with filters and difficulty colors',
+            'Lootbox Animation upgrade with rarity effects and particles',
+            'Keybinding Reference in Settings',
+            'Player null-safety crash fixes',
+            'JSON.parse error handling'
+        ]
+    },
+    {
         version: 'v2.0',
         date: new Date().toLocaleDateString(),
         changes: [
@@ -1596,6 +1997,10 @@ let lightningStormCount = 0, luckyDrawCount = 0, mysteryBoxCount = 0, doomsDayCo
 let starfallCount = 0, infernoCount = 0, chainLightningCount = 0, barrierCount = 0, soulReaperCount = 0;
 let gamblerCount = 0, vortexCount = 0, kingsBlessingCount = 0, prismCount = 0, abyssCount = 0;
 let doppelgangerCount = 0, supernovaCount = 0;
+let spaceTreasureActive = false;
+let spaceTreasureTimer = 0;
+let spaceTreasureCount = parseInt(localStorage.getItem('spaceTreasureCount')) || 0;
+let spaceTreasureCrates = [];
 
 function showAchievementPopup(name, desc, gemsAmount = 0){
     const popup = document.getElementById('achievement-popup');
@@ -2033,7 +2438,7 @@ function updateHubUI(){
     document.getElementById('hub-coins').innerText = formatNumber(totalCoins);
     document.getElementById('hub-gems').innerText = formatNumber(gemstones);
     document.getElementById('hub-kills').innerText = formatNumber(totalKills);
-    document.getElementById('hub-skin').innerText = skinUnlocked ? 'UNLOCKED (GOLDEN)' : 'LOCKED';
+    document.getElementById('hub-skin').innerText = skinUnlocked ? t('unlocked') + ' (GOLDEN)' : t('locked');
     const unlockedCount = ACHIEVEMENTS_LIST.filter(a => achievements[a.id]===true).length;
     const percent = Math.min(100, (unlockedCount/40)*100);
     document.getElementById('hub-skin-progress-fill').style.width = percent+'%';
@@ -2498,6 +2903,8 @@ const ACHIEVEMENTS_LIST = [
     {id:'supernova', name:'SUPERNOVA', desc:'Experience Supernova event', gems:600, difficulty:'mythic'},
     {id:'doppelganger_master', name:'DOPPELGANGER MASTER', desc:'Experience Doppelganger 5 times', gems:800, difficulty:'mythic'},
     {id:'supernova_master', name:'SUPERNOVA MASTER', desc:'Experience Supernova 5 times', gems:1200, difficulty:'mythic'},
+    {id:'space_treasure', name:'SPACE TREASURE', desc:'Experience Space Treasure event', gems:50, difficulty:'medium'},
+    {id:'space_treasure_master', name:'TREASURE HUNTER', desc:'Experience Space Treasure 5 times', gems:100, difficulty:'hard'},
     {id:'critical_hitter', name:'CRITICAL HITTER', desc:'Land 100 critical hits', gems:100, difficulty:'hard'},
     {id:'critical_master', name:'CRITICAL MASTER', desc:'Land 1000 critical hits', gems:300, difficulty:'extreme'},
     {id:'combo_master_50', name:'COMBO MASTER 50', desc:'Reach x50 combo', gems:150, difficulty:'hard'},
@@ -2643,6 +3050,8 @@ function getAchievementProgressValue(id){
     if(id==='abyss') return abyssCount>=1;
     if(id==='doppelganger') return doppelgangerCount>=1;
     if(id==='supernova') return supernovaCount>=1;
+    if(id==='space_treasure') return spaceTreasureCount>=1;
+    if(id==='space_treasure_master') return spaceTreasureCount>=5;
     if(id==='doppelganger_master') return doppelgangerCount>=5;
     if(id==='supernova_master') return supernovaCount>=5;
     if(id==='critical_hitter') return criticalHitsCount>=100;
@@ -2820,6 +3229,8 @@ function getAchievementProgress(achId){
         'supernova': {current: supernovaCount, target: 1},
         'doppelganger_master': {current: doppelgangerCount, target: 5},
         'supernova_master': {current: supernovaCount, target: 5},
+        'space_treasure': {current: Math.min(spaceTreasureCount,1), target: 1},
+        'space_treasure_master': {current: Math.min(spaceTreasureCount,5), target: 5},
         'critical_hitter': {current: criticalHitsCount, target: 100},
         'critical_master': {current: criticalHitsCount, target: 1000},
         'combo_master_50': {current: maxCombo, target: 50},
@@ -2931,6 +3342,7 @@ function updateEventsUI(){
         <div class="event-card"><div class="event-name">🕳️ ABYSS</div><div class="event-chance">~0.002% after wave 35 (mythic!)</div><div class="event-desc">An abyss opens, swallowing all enemies!</div></div>
         <div class="event-card"><div class="event-name">🎭 DOPPELGANGER</div><div class="event-chance">~0.06% after wave 22 (rare!)</div><div class="event-desc">A clone of you appears and fights alongside you for 15 seconds!</div></div>
         <div class="event-card"><div class="event-name">💥 SUPERNOVA</div><div class="event-chance">~0.001% after wave 30 (mythic!)</div><div class="event-desc">A massive explosion kills all enemies on screen and drops massive bonuses!</div></div>
+        <div class="event-card"><div class="event-name">🎁 SPACE TREASURE</div><div class="event-chance">45% every 9 waves</div><div class="event-desc">Treasure ships warp in dropping valuable loot! Collect golden crates for gems, credits, and bombs!</div></div>
         <div class="event-card"><div class="event-name" style="color:#ffaa00;">⏱️ EVENT COOLDOWN</div><div class="event-chance">3 seconds between events</div><div class="event-desc">Events cannot trigger one after another - 3 second grace period!</div></div>
         <div class="event-card"><div class="event-name" style="color:gold;">🌟 ENDLESS MODE</div><div class="event-chance">Available after wave 100</div><div class="event-desc">Continue infinitely with progressively stronger enemies!</div></div>
     `;
@@ -3000,6 +3412,7 @@ function sfxPrism(){playBeep(800,0.1,0.15,'sine');playBeep(1000,0.1,0.15,'sine')
 function sfxAbyss(){playBeep(50,0.5,0.2,'sawtooth');playBeep(30,0.5,0.2,'sawtooth');}
 function sfxDoppelganger(){playBeep(600,0.2,0.15,'sine');playBeep(700,0.2,0.15,'sine');playBeep(800,0.2,0.15,'sine');}
 function sfxSupernova(){playBeep(80,0.5,0.25,'sawtooth');playBeep(60,0.5,0.25,'sawtooth');playBeep(40,0.5,0.25,'sawtooth');}
+function sfxSpaceTreasure(){ playBeep(880,0.15,0.15,'sine'); setTimeout(()=>playBeep(1100,0.15,0.15,'sine'),100); setTimeout(()=>playBeep(1320,0.2,0.15,'sine'),200); }
 
 // CROSSHAIR
 const crossCanvas=document.getElementById('crosshair'),cCtx=crossCanvas.getContext('2d');
@@ -3176,6 +3589,19 @@ function triggerKingsBlessing(){ if(!canTriggerEvent()) return; activeEvent='kin
 function triggerPrism(){ if(!canTriggerEvent()) return; activeEvent='prism'; eventTimer=Date.now()+12000; prismCount++; totalEventsTriggered++; sfxPrism(); prismActive=true; prismTimer=Date.now()+12000; const banner=document.getElementById('event-banner'); banner.innerHTML='🌈 PRISM 🌈'; banner.style.display='block'; banner.style.color='#ff88ff'; setTimeout(()=>{if(document.getElementById('event-banner')) document.getElementById('event-banner').style.display='none';},3000); if(player && player.x && player.y) floats.push({txt:'🌈 PRISM! Bullets split into colors!',x:width/2-80,y:height/2-40,l:1.5,c:'#ff88ff',size:24}); showNotification('🌈 PRISM event started! Bullets split into rainbow colors!', 'event'); startEventCooldown(); checkAchievements(); }
 function triggerAbyss(){ if(!canTriggerEvent()) return; activeEvent='abyss'; eventTimer=Date.now()+8000; abyssCount++; totalEventsTriggered++; sfxAbyss(); abyssActive=true; abyssTimer=Date.now()+8000; abyssCenter={x:width/2, y:height/2}; const banner=document.getElementById('event-banner'); banner.innerHTML='🕳️ ABYSS 🕳️'; banner.style.display='block'; banner.style.color='#4400aa'; setTimeout(()=>{if(document.getElementById('event-banner')) document.getElementById('event-banner').style.display='none';},3000); if(player && player.x && player.y) floats.push({txt:'🕳️ ABYSS!',x:width/2-60,y:height/2-40,l:1.5,c:'#4400aa',size:24}); showNotification('🕳️ ABYSS event started! Enemies will be swallowed by the abyss!', 'event'); startEventCooldown(); checkAchievements(); }
 
+function triggerSpaceTreasure(){
+    if(!canTriggerEvent()) return;
+    activeEvent='space_treasure'; eventTimer=Date.now()+12000; spaceTreasureCount++; localStorage.setItem('spaceTreasureCount',spaceTreasureCount); totalEventsTriggered++; sfxSpaceTreasure();
+    spaceTreasureActive=true; spaceTreasureTimer=Date.now()+12000;
+    spaceTreasureCrates=[];
+    const banner=document.getElementById('event-banner');
+    banner.innerHTML='🎁 SPACE TREASURE 🎁'; banner.style.display='block'; banner.style.color='#ffd700';
+    setTimeout(()=>{if(document.getElementById('event-banner')) document.getElementById('event-banner').style.display='none';},3000);
+    if(player && player.x && player.y) floats.push({txt:'🎁 SPACE TREASURE!',x:width/2-70,y:height/2-40,l:1.5,c:'#ffd700',size:24});
+    startEventCooldown(); checkAchievements();
+    showNotification('🎁 Space Treasure event started! Collect falling crates!', 'event');
+}
+
 function checkEventTrigger(){
     if(!canTriggerEvent()) return;
     if(!endlessMode){
@@ -3223,6 +3649,7 @@ function checkEventTrigger(){
     if(wave>=25 && !activeEvent && Math.random()<0.00005){ triggerDeathTouch(); return; }
     if(wave>=25 && !activeEvent && Math.random()<0.00008){ triggerChaosRealm(); return; }
     if(wave>=15 && !activeEvent && Math.random()<0.00003){ triggerPrimordialRage(); return; }
+    if(wave>0 && wave%9===0 && !activeEvent && Math.random()<0.45){ triggerSpaceTreasure(); return; }
     if(wave>=4 && wave%4===0 && Math.random()<0.6 && !activeEvent){ triggerMeteorShower(); return; }
     if(wave>=10 && !activeEvent && Math.random()<0.03){ triggerDimensionRift(); return; }
     if(wave>=5 && wave%5===0 && !activeEvent && Math.random()<0.005){ triggerApocalypseMode(); return; }
@@ -3794,6 +4221,7 @@ class Bullet{
         if(chaosRealmActive) bulletColor = `hsl(${chaosHue + this.x + this.y}, 100%, 60%)`;
         if(bugEventActive) bulletColor = `hsl(${Date.now()/50 % 360}, 100%, 60%)`;
         if(crystalRainActive) bulletColor = `hsl(${Date.now()/30 % 360}, 100%, 60%)`;
+        if(spaceTreasureActive) bulletColor = `#ffd700`;
         if(lightningStormActive) bulletColor = `#ffff00`;
         if(royalBlessingActive) bulletColor = `#ffdd00`;
         if(kingsBlessingActive) bulletColor = `#ffaa00`;
@@ -3841,6 +4269,7 @@ function startGame(){
     starfallActive=false;starfallStars=[];infernoActive=false;chainLightningActive=false;barrierActive=false;barrierHp=0;
     soulReaperActive=false;soulReaperSoul=null;gamblerActive=false;vortexActive=false;kingsBlessingActive=false;prismActive=false;abyssActive=false;
     doppelgangerActive=false;doppelgangerClone=null;supernovaActive=false;
+    spaceTreasureActive=false;spaceTreasureCrates=[];
     shockwaveActive=false;shockwaveTimer=0;shockwaveRadius=0;
     timeSlowActive=false;timeSlowTimer=0;
     gravityBombActive=false;gravityBombTimer=0;gravityBombPhase=0;
@@ -4077,7 +4506,7 @@ function loop(){
         primordialRageActive=false; blackHoleActive=false; chaosRealmActive=false; timeWarpActive=false; goldRushActive=false; divineActive=false; bugEventActive=false; bugEventGlitch=false;
         stableCycleActive=false; tidalWaveActive=false; masqueradeActive=false; soulHarvestActive=false; frozenTimeActive=false; crystalRainActive=false; shadowCloneActive=false;
         lightningStormActive=false; doomsDayActive=false; royalBlessingActive=false; starfallActive=false; infernoActive=false; chainLightningActive=false; barrierActive=false;
-        soulReaperActive=false; vortexActive=false; kingsBlessingActive=false; prismActive=false; abyssActive=false; doppelgangerActive=false; supernovaActive=false;
+        soulReaperActive=false; vortexActive=false; kingsBlessingActive=false; prismActive=false; abyssActive=false; doppelgangerActive=false; supernovaActive=false; spaceTreasureActive=false;
         riftMultiplier=1;
         document.getElementById('event-banner').style.display='none'; startEventCooldown();
     }
@@ -4104,6 +4533,41 @@ function loop(){
             starfallStars.push(new StarfallStar(Math.random()*width, -20, 8+Math.random()*8, 50+Math.floor(Math.random()*100)));
         }
     }
+
+    // Space Treasure event logic
+    if(spaceTreasureActive && Date.now()<spaceTreasureTimer){
+        // Spawn new crates periodically
+        if(Date.now()%1000<20 && spaceTreasureCrates.length<8){
+            const rewardType = ['gem','gem','credit','credit','bomb'][Math.floor(Math.random()*5)];
+            let amount;
+            if(rewardType==='gem') amount = 50+Math.floor(Math.random()*450);
+            else if(rewardType==='credit') amount = 1000+Math.floor(Math.random()*9000);
+            else amount = 1+Math.floor(Math.random()*3);
+            spaceTreasureCrates.push({x:50+Math.random()*(width-100), y:-30, speed:1.5+Math.random()*2, rewardType, amount});
+        }
+        // Update and draw crates
+        for(let i=spaceTreasureCrates.length-1;i>=0;i--){
+            let c=spaceTreasureCrates[i];
+            c.y+=c.speed;
+            // Draw crate
+            ctx.fillStyle='#ffd700'; ctx.fillRect(c.x-15,c.y-15,30,30);
+            ctx.strokeStyle='#aa8800'; ctx.lineWidth=2; ctx.strokeRect(c.x-15,c.y-15,30,30);
+            ctx.fillStyle='#000'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center'; ctx.fillText('🎁',c.x,c.y+5); ctx.textAlign='start';
+            // Sparkle effect
+            if(Math.random()<0.3) particles.push(new Particle(c.x,c.y,(Math.random()-0.5)*3,(Math.random()-0.5)*3,'#ffd700',0.5));
+            // Collection check
+            if(player && Math.hypot(c.x-player.x,c.y-player.y)<50){
+                if(c.rewardType==='gem'){ gemstones+=c.amount; saveGemstones(); floats.push({txt:'+'+c.amount+' 💎',x:c.x,y:c.y-20,l:1,c:'#ff66ff',size:14}); }
+                else if(c.rewardType==='credit'){ totalCoins+=c.amount; localStorage.setItem('totalCoins',totalCoins); floats.push({txt:'+'+formatNumber(c.amount)+' 💰',x:c.x,y:c.y-20,l:1,c:'#00ffaa',size:14}); }
+                else { bombCount+=c.amount; localStorage.setItem('bombCount',bombCount); floats.push({txt:'+'+c.amount+' 💣',x:c.x,y:c.y-20,l:1,c:'#ffcc00',size:14}); }
+                for(let k=0;k<10;k++) particles.push(new Particle(c.x,c.y,(Math.random()-0.5)*8,(Math.random()-0.5)*8,'#ffd700',0.8));
+                spaceTreasureCrates.splice(i,1);
+                continue;
+            }
+            // Remove if off screen
+            if(c.y>height+50){ spaceTreasureCrates.splice(i,1); }
+        }
+    } else if(spaceTreasureActive){ spaceTreasureActive=false; spaceTreasureCrates=[]; }
     
     // Update music based on game state
     updateMusicBasedOnGameState();
@@ -4143,13 +4607,14 @@ function loop(){
     } else if(kingsBlessingActive){ ctx.fillStyle = `rgba(127,100,0,0.2)`; ctx.fillRect(0,0,width,height); drawNebula();
     } else if(prismActive){ ctx.fillStyle = `rgba(127,68,127,0.2)`; ctx.fillRect(0,0,width,height); drawNebula();
     } else if(abyssActive){ ctx.fillStyle = `rgba(34,0,85,0.3)`; ctx.fillRect(0,0,width,height); drawNebula();
+    } else if(spaceTreasureActive){ ctx.fillStyle = `rgba(80,60,0,0.3)`; ctx.fillRect(0,0,width,height); drawNebula();
     } else if(doppelgangerActive){ ctx.fillStyle = `rgba(127,68,127,0.2)`; ctx.fillRect(0,0,width,height); drawNebula();
     } else { ctx.clearRect(0,0,width,height); ctx.fillStyle='#000'; ctx.fillRect(0,0,width,height); drawNebula(); }
     
     stars.forEach(s=>{
         if(gameState==='PLAYING')s.y+= (isOD||synapseActive||apocalypseActive||primordialRageActive||cosmicCollapseActive||chaosRealmActive||bugEventActive||stableCycleActive||lightningStormActive||royalBlessingActive||kingsBlessingActive||prismActive||doppelgangerActive)?s.v*5:s.v;
         if(s.y>height){s.y=0;s.x=Math.random()*width;}
-        let starColor=isOD?'#ff00ff':synapseActive?`hsl(${synapseBackgroundHue},80%,55%)`:primordialRageActive?'#ff0000':chaosRealmActive?`hsl(${chaosHue},100%,60%)`:cosmicCollapseActive?'#88aaff':apocalypseActive?'#ff0000':goldRushActive?'#ffaa00':bugEventActive?'#00ff00':stableCycleActive?'#88aaff':frozenTimeActive?'#88ccff':crystalRainActive?'#88ffaa':lightningStormActive?'#ffff00':royalBlessingActive?'#ffdd00':kingsBlessingActive?'#ffaa00':prismActive?'#ff88ff':doppelgangerActive?'#ff88ff':s.v>2.5?'#aaddff':'#ffffff';
+        let starColor=isOD?'#ff00ff':synapseActive?`hsl(${synapseBackgroundHue},80%,55%)`:primordialRageActive?'#ff0000':chaosRealmActive?`hsl(${chaosHue},100%,60%)`:cosmicCollapseActive?'#88aaff':apocalypseActive?'#ff0000':goldRushActive?'#ffaa00':bugEventActive?'#00ff00':stableCycleActive?'#88aaff':frozenTimeActive?'#88ccff':crystalRainActive?'#88ffaa':lightningStormActive?'#ffff00':royalBlessingActive?'#ffdd00':kingsBlessingActive?'#ffaa00':prismActive?'#ff88ff':doppelgangerActive?'#ff88ff':spaceTreasureActive?'#ffd700':s.v>2.5?'#aaddff':'#ffffff';
         ctx.fillStyle=starColor; ctx.globalAlpha=s.v/3; ctx.fillRect(s.x,s.y,isOD?2:1.8,isOD?10:s.v>2.5?2:1.8); ctx.globalAlpha=1;
     });
 
@@ -4576,8 +5041,6 @@ function loop(){
 
         // Boss HP Bar at top
         drawBossHPBarTop();
-
-        // Minimap
 
         // FPS Counter
         updateFPSCounter();
