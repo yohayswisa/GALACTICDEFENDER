@@ -167,6 +167,40 @@
         .stats-panel { background: rgba(0,0,0,0.5); border-radius: 10px; padding: 8px; margin-top: 10px; font-size: 11px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
         .critical-hit { animation: critFlash 0.2s ease-out; }
         @keyframes critFlash { 0% { text-shadow: 0 0 0px #ffaa00; } 50% { text-shadow: 0 0 20px #ffaa00; } 100% { text-shadow: 0 0 0px #ffaa00; } }
+        /* === NEW UI/QOL STYLES === */
+        .wave-progress { position: absolute; top: 58px; right: 10px; z-index: 50; display: none; pointer-events: none; text-align: right; }
+        .wave-progress-bar { width: 100px; height: 5px; background: rgba(0,0,0,0.6); border-radius: 3px; border: 1px solid #444; overflow: hidden; margin-top: 2px; }
+        .wave-progress-fill { height: 100%; background: linear-gradient(90deg, #00d2ff, #00ffaa); transition: width 0.2s; }
+        .wave-progress-text { font-size: 8px; color: #aaa; }
+        .minimap-canvas { position: absolute; bottom: 50px; left: 10px; z-index: 55; display: none; border: 1px solid rgba(0,210,255,0.4); border-radius: 6px; background: rgba(0,0,0,0.5); pointer-events: none; }
+        .auto-fire-btn { position: absolute; bottom: 12px; left: 12px; z-index: 55; display: none; background: rgba(0,30,60,0.7); border: 1px solid #00d2ff; color: #00d2ff; padding: 4px 10px; border-radius: 15px; font-size: 9px; font-weight: bold; cursor: pointer; pointer-events: all; transition: 0.2s; }
+        .auto-fire-btn.active { background: rgba(0,210,255,0.3); border-color: #00ffaa; color: #00ffaa; }
+        .auto-fire-btn:hover { transform: scale(1.05); }
+        .tutorial-screen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 200; background: rgba(0,10,30,0.96); backdrop-filter: blur(6px); text-align: center; overflow-y: auto; padding: 20px; border: 1px solid #00d2ff; }
+        .tutorial-screen h2 { color: #00d2ff; margin-bottom: 15px; }
+        .tutorial-row { display: flex; justify-content: space-between; align-items: center; width: 280px; padding: 6px 10px; margin: 3px 0; background: rgba(0,0,0,0.5); border-radius: 8px; font-size: 12px; }
+        .tutorial-key { background: rgba(0,80,120,0.8); border: 1px solid #00d2ff; border-radius: 6px; padding: 2px 10px; font-weight: bold; color: #00d2ff; font-size: 11px; }
+        .fps-counter { position: absolute; top: 2px; left: 50%; transform: translateX(-50%); z-index: 55; display: none; font-size: 9px; color: #888; background: rgba(0,0,0,0.4); padding: 1px 8px; border-radius: 8px; pointer-events: none; }
+        .save-indicator { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 2500; font-size: 10px; color: #00ffaa; background: rgba(0,30,60,0.8); border: 1px solid #00ffaa; border-radius: 10px; padding: 2px 12px; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+        .save-indicator.show { opacity: 1; }
+        .volume-slider { -webkit-appearance: none; appearance: none; width: 120px; height: 6px; border-radius: 3px; background: #333; outline: none; cursor: pointer; }
+        .volume-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #00ffaa; cursor: pointer; border: 1px solid #00d2ff; }
+        .volume-slider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #00ffaa; cursor: pointer; border: 1px solid #00d2ff; }
+        .enemy-hp-bar { position: absolute; pointer-events: none; }
+        .controls-section { margin-top: 20px; padding-top: 12px; border-top: 1px solid #00ffaa33; width: 300px; }
+        .controls-section h3 { color: #00ffaa; font-size: 12px; margin-bottom: 8px; }
+        .control-row { display: flex; justify-content: space-between; align-items: center; padding: 3px 8px; font-size: 10px; color: #aaa; }
+        .control-key { background: rgba(0,80,120,0.5); border: 1px solid #00d2ff44; border-radius: 4px; padding: 1px 8px; color: #00d2ff; font-weight: bold; font-size: 9px; }
+        .reset-modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); background: linear-gradient(135deg, #001a33, #000); border: 2px solid #ff0044; border-radius: 15px; padding: 20px; min-width: 280px; max-width: 400px; z-index: 3500; text-align: center; backdrop-filter: blur(10px); display: none; flex-direction: column; gap: 12px; }
+        .reset-modal p { margin: 0; font-size: 12px; color: #ccc; }
+        .reset-modal .reset-warning { color: #ff0044; font-weight: bold; }
+        .pause-volume-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; width: 260px; justify-content: space-between; }
+        .pause-volume-row span { font-size: 10px; color: #aaa; min-width: 60px; }
+        .pause-quick-toggle { width: 36px; height: 18px; background: #333; border-radius: 18px; cursor: pointer; transition: 0.2s; position: relative; flex-shrink: 0; }
+        .pause-quick-toggle.on { background: #00ffaa; }
+        .pause-quick-toggle.music-on { background: #ff66ff; }
+        .pause-quick-toggle:after { content: ""; position: absolute; width: 14px; height: 14px; background: #fff; border-radius: 50%; top: 2px; left: 2px; transition: 0.2s; }
+        .pause-quick-toggle.on:after, .pause-quick-toggle.music-on:after { left: 20px; }
     </style>
 </head>
 <body>
@@ -201,6 +235,7 @@
     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:15px;margin:20px;">
         <button class="btn" style="font-size:16px;padding:12px 30px;" onclick="openGameSelect()">🎮 SELECT GAME</button>
         <button class="btn" style="font-size:16px;padding:12px 30px;border-color:#00ffaa;" onclick="openUpdateLog()">📜 UPDATE LOG</button>
+        <button class="btn" style="font-size:16px;padding:12px 30px;border-color:#00d2ff;" onclick="openTutorial()">🎮 HOW TO PLAY</button>
         <button class="daily-reward-btn" onclick="claimDailyReward()">🎁 DAILY REWARD</button>
     </div>
     <div class="start-stats" style="background:rgba(0,0,0,0.6);border-radius:20px;padding:15px;margin:10px auto;width:90%;max-width:400px;">
@@ -252,24 +287,32 @@
     <button class="btn" style="border-color:#888;margin-bottom:30px;" onclick="backToHub()">← BACK TO HUB</button>
 </div>
 
-<!-- SETTINGS SCREEN (with Music) -->
+<!-- SETTINGS SCREEN (with Volume Sliders) -->
 <div id="settings-screen" class="overlay">
     <h2 style="color:#00ffaa;">⚙️ SETTINGS</h2>
     <div class="settings-option">
         <span>🔔 NOTIFICATIONS</span>
         <div id="setting-notifications" class="settings-toggle on" onclick="toggleSetting('notifications')"></div>
     </div>
-    <div class="settings-option">
-        <span>🔊 SOUND EFFECTS</span>
-        <div id="setting-sound" class="settings-toggle on" onclick="toggleSetting('sound')"></div>
+    <div class="settings-option" style="flex-direction:column;align-items:stretch;gap:6px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span>🔊 SFX VOLUME</span><span id="sfx-vol-display" style="color:#00ffaa;font-size:11px;">80%</span></div>
+        <input type="range" id="sfx-volume-slider" class="volume-slider" min="0" max="100" value="80" oninput="updateSfxVolume(this.value)">
     </div>
-    <div class="settings-option">
-        <span>🎵 BACKGROUND MUSIC</span>
-        <div id="setting-music" class="settings-toggle on" onclick="toggleMusic()"></div>
+    <div class="settings-option" style="flex-direction:column;align-items:stretch;gap:6px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span>🎵 MUSIC VOLUME</span><span id="music-vol-display" style="color:#ff66ff;font-size:11px;">50%</span></div>
+        <input type="range" id="music-volume-slider" class="volume-slider" min="0" max="100" value="50" oninput="updateMusicVolume(this.value)" style="accent-color:#ff66ff;">
     </div>
     <div class="settings-option">
         <span>📳 SCREEN SHAKE</span>
         <div id="setting-shake" class="settings-toggle on" onclick="toggleSetting('shake')"></div>
+    </div>
+    <div class="settings-option">
+        <span>🔫 AUTO FIRE</span>
+        <div id="setting-autofire" class="settings-toggle" onclick="toggleSetting('autoFire')"></div>
+    </div>
+    <div class="settings-option">
+        <span>📊 SHOW FPS</span>
+        <div id="setting-showfps" class="settings-toggle" onclick="toggleSetting('showFPS')"></div>
     </div>
     <div class="settings-option">
         <span>🎨 GRAPHICS QUALITY</span>
@@ -282,6 +325,15 @@
     <div class="settings-option">
         <span>🎯 CRITICAL HIT CHANCE</span>
         <span><span id="crit-chance-display">15</span>%</span>
+    </div>
+    <div class="controls-section">
+        <h3>🎮 CONTROLS</h3>
+        <div class="control-row"><span>Pause</span><span class="control-key">ESC</span></div>
+        <div class="control-row"><span>Bomb</span><span class="control-key">Q</span></div>
+        <div class="control-row"><span>Overdrive</span><span class="control-key">O</span></div>
+        <div class="control-row"><span>Abilities</span><span class="control-key">1-5</span></div>
+        <div class="control-row"><span>Shoot</span><span class="control-key">CLICK</span></div>
+        <div class="control-row"><span>Move Ship</span><span class="control-key">MOUSE/TOUCH</span></div>
     </div>
     <button class="btn" onclick="closeSettings()" style="margin-bottom:30px;">← BACK</button>
 </div>
@@ -306,6 +358,7 @@
     <button class="btn" onclick="startGame()">🚀 ENGAGE</button>
     <button class="btn" style="border-color:#ff00ff;" onclick="openShop()">⚙️ UPGRADES</button>
     <button class="btn" style="border-color:#ff66ff;" onclick="openRNGShop()">🎲 LOOTBOXES</button>
+    <button class="btn" style="border-color:#00d2ff;" onclick="openTutorial()">🎮 HOW TO PLAY</button>
     <button class="btn" style="border-color:#888;margin-bottom:30px;" onclick="backToGameSelect()">← BACK</button>
     <div style="color:#888;font-size:8px;margin-top:8px;margin-bottom:20px;">MOUSE/TOUCH | ESC | Q bomb | O overdrive</div>
     <div id="ach-side-btn" class="side-btn" onclick="openAchievements()">🏆</div>
@@ -367,6 +420,43 @@
     <div class="score-sub">WAVE: <span id="wave-val">1</span></div>
 </div>
 <div id="powerup-bar"></div>
+<div id="wave-progress" class="wave-progress">
+    <div class="wave-progress-text"><span id="wave-progress-text">0/12</span></div>
+    <div class="wave-progress-bar"><div id="wave-progress-fill" class="wave-progress-fill" style="width:0%"></div></div>
+</div>
+<canvas id="minimapCanvas" class="minimap-canvas" width="120" height="120"></canvas>
+<button id="auto-fire-btn" class="auto-fire-btn" onclick="toggleAutoFire()">🔫 AUTO</button>
+<div id="fps-counter" class="fps-counter">60 FPS</div>
+<div id="save-indicator" class="save-indicator">💾 SAVED</div>
+<div id="reset-modal" class="reset-modal">
+    <p class="reset-warning">⚠️ RESET UPGRADES</p>
+    <p>This will reset ALL shop upgrades:</p>
+    <p style="font-size:10px;color:#aaa;">Fire Rate, Damage, Shield, Drones, Spread, Laser, Bombs</p>
+    <p>All invested credits will be refunded!</p>
+    <p style="font-size:10px;color:#00ffaa;">Achievements, records & skins will remain.</p>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:8px;">
+        <button class="btn btn-danger" onclick="confirmResetAction()">🔄 CONFIRM RESET</button>
+        <button class="btn" onclick="closeResetModal()">CANCEL</button>
+    </div>
+</div>
+
+<!-- TUTORIAL SCREEN -->
+<div id="tutorial-screen" class="tutorial-screen">
+    <h2>🎮 HOW TO PLAY</h2>
+    <div class="tutorial-row"><span>Move Ship</span><span class="tutorial-key">🖱️ MOUSE / TOUCH</span></div>
+    <div class="tutorial-row"><span>Shoot</span><span class="tutorial-key">CLICK / TAP</span></div>
+    <div class="tutorial-row"><span>Auto-Fire</span><span class="tutorial-key">🔫 BTN / SETTINGS</span></div>
+    <div class="tutorial-row"><span>Bomb</span><span class="tutorial-key">Q</span></div>
+    <div class="tutorial-row"><span>Overdrive</span><span class="tutorial-key">O</span></div>
+    <div class="tutorial-row"><span>Ability 1</span><span class="tutorial-key">1</span></div>
+    <div class="tutorial-row"><span>Ability 2</span><span class="tutorial-key">2</span></div>
+    <div class="tutorial-row"><span>Ability 3</span><span class="tutorial-key">3</span></div>
+    <div class="tutorial-row"><span>Ability 4</span><span class="tutorial-key">4</span></div>
+    <div class="tutorial-row"><span>Ability 5</span><span class="tutorial-key">5</span></div>
+    <div class="tutorial-row"><span>Pause</span><span class="tutorial-key">ESC</span></div>
+    <p style="font-size:11px;color:#aaa;margin-top:15px;max-width:280px;">Destroy enemies, collect coins & gems, upgrade your ship, survive waves, and defeat bosses!</p>
+    <button class="btn" onclick="closeTutorial()" style="margin-top:15px;">← BACK</button>
+</div>
 
 <div id="shop-screen" class="overlay">
     <h2 style="color:#00d2ff;font-size:1.3rem;">🚀 GALACTIC DEFENDER - TECH HANGAR</h2>
@@ -398,8 +488,16 @@
 
 <div id="pause-screen" class="overlay">
     <h2 style="color:#00d2ff;">PAUSED</h2>
-    <button class="btn" onclick="togglePause()">RESUME</button>
-    <button class="btn" onclick="quitToMenu()">MAIN MENU</button>
+    <button class="btn" onclick="togglePause()">▶ RESUME (ESC)</button>
+    <button class="btn" style="border-color:#00ffaa;" onclick="openPauseSettings()">⚙️ SETTINGS</button>
+    <button class="btn" style="border-color:#ff0044;" onclick="quitToMenu()">MAIN MENU</button>
+    <div style="margin-top:15px;display:flex;flex-direction:column;align-items:center;gap:4px;">
+        <div class="pause-volume-row"><span>🔊 SFX</span><input type="range" id="pause-sfx-vol" class="volume-slider" min="0" max="100" value="80" oninput="updateSfxVolume(this.value)"><span id="pause-sfx-display" style="font-size:9px;color:#00ffaa;min-width:30px;">80%</span></div>
+        <div class="pause-volume-row"><span>🎵 MUSIC</span><input type="range" id="pause-music-vol" class="volume-slider" min="0" max="100" value="50" oninput="updateMusicVolume(this.value)"><span id="pause-music-display" style="font-size:9px;color:#ff66ff;min-width:30px;">50%</span></div>
+        <div class="pause-volume-row"><span>🔊 SFX ON</span><div id="pause-sfx-toggle" class="pause-quick-toggle on" onclick="toggleSetting('sound')"></div></div>
+        <div class="pause-volume-row"><span>🎵 MUSIC ON</span><div id="pause-music-toggle" class="pause-quick-toggle music-on" onclick="toggleMusic()"></div></div>
+    </div>
+    <div style="font-size:9px;color:#666;margin-top:10px;">Press ESC to resume</div>
 </div>
 <div id="game-over" class="overlay">
     <h1 style="color:#ff0044;font-size:1.8rem;">MISSION ENDED</h1>
@@ -431,7 +529,7 @@
 let backgroundMusic = null;
 let musicEnabled = localStorage.getItem('musicEnabled') !== 'false';
 let currentMusicType = 'menu';
-let musicVolume = 0.12;
+let musicVolume = (parseInt(localStorage.getItem('musicVolume')) || 50) / 100 * 0.24;
 let musicLoopInterval = null;
 let musicStopRequested = false;
 
@@ -585,6 +683,8 @@ function toggleMusic() {
     localStorage.setItem('musicEnabled', musicEnabled);
     const toggle = document.getElementById('setting-music');
     if (toggle) toggle.classList.toggle('on', musicEnabled);
+    const pauseToggle = document.getElementById('pause-music-toggle');
+    if (pauseToggle) pauseToggle.classList.toggle('music-on', musicEnabled);
     if (musicEnabled) {
         updateMusicBasedOnGameState();
         if (window.showNotification) showNotification('🎵 Music ON', 'success');
@@ -603,7 +703,11 @@ let settings = {
     notifications: localStorage.getItem('notificationsEnabled') !== 'false',
     sound: localStorage.getItem('soundEnabled') !== 'false',
     shake: localStorage.getItem('shakeEnabled') !== 'false',
-    graphics: localStorage.getItem('graphicsQuality') || 'high'
+    graphics: localStorage.getItem('graphicsQuality') || 'high',
+    autoFire: localStorage.getItem('autoFireEnabled') === 'true',
+    sfxVolume: parseInt(localStorage.getItem('sfxVolume')) || 80,
+    musicVolume: parseInt(localStorage.getItem('musicVolume')) || 50,
+    showFPS: localStorage.getItem('showFPSEnabled') === 'true'
 };
 
 function initSettingsUI(){
@@ -611,10 +715,19 @@ function initSettingsUI(){
     const soundToggle = document.getElementById('setting-sound');
     const shakeToggle = document.getElementById('setting-shake');
     const musicToggle = document.getElementById('setting-music');
+    const autofireToggle = document.getElementById('setting-autofire');
+    const showfpsToggle = document.getElementById('setting-showfps');
     if(notifToggle) notifToggle.classList.toggle('on', settings.notifications);
-    if(soundToggle) soundToggle.classList.toggle('on', settings.sound);
     if(shakeToggle) shakeToggle.classList.toggle('on', settings.shake);
-    if(musicToggle) musicToggle.classList.toggle('on', musicEnabled);
+    if(autofireToggle) autofireToggle.classList.toggle('on', settings.autoFire);
+    if(showfpsToggle) showfpsToggle.classList.toggle('on', settings.showFPS);
+    // Volume sliders
+    const sfxSlider = document.getElementById('sfx-volume-slider');
+    const musicSlider = document.getElementById('music-volume-slider');
+    if(sfxSlider){ sfxSlider.value = settings.sfxVolume; }
+    if(musicSlider){ musicSlider.value = settings.musicVolume; }
+    updateSfxDisplay();
+    updateMusicVolDisplay();
 }
 
 function toggleSetting(setting){
@@ -622,8 +735,50 @@ function toggleSetting(setting){
     localStorage.setItem(setting + 'Enabled', settings[setting]);
     const toggle = document.getElementById('setting-' + setting);
     if(toggle) toggle.classList.toggle('on', settings[setting]);
+    // Handle autoFire toggle UI during gameplay
+    if(setting === 'autoFire'){
+        const afBtn = document.getElementById('auto-fire-btn');
+        if(afBtn) afBtn.classList.toggle('active', settings.autoFire);
+    }
+    if(setting === 'showFPS'){
+        const fpsEl = document.getElementById('fps-counter');
+        if(fpsEl) fpsEl.style.display = settings.showFPS ? 'block' : 'none';
+    }
     if(setting === 'sound' && !settings.sound && audioCtx){}
     showNotification(`${setting.toUpperCase()} ${settings[setting] ? 'ON' : 'OFF'}`, 'info');
+}
+
+function updateSfxVolume(val){
+    settings.sfxVolume = parseInt(val);
+    localStorage.setItem('sfxVolume', settings.sfxVolume);
+    updateSfxDisplay();
+    // Update pause screen slider too
+    const pauseSlider = document.getElementById('pause-sfx-vol');
+    if(pauseSlider) pauseSlider.value = settings.sfxVolume;
+}
+function updateSfxDisplay(){
+    const el = document.getElementById('sfx-vol-display');
+    const pEl = document.getElementById('pause-sfx-display');
+    if(el) el.textContent = settings.sfxVolume + '%';
+    if(pEl) pEl.textContent = settings.sfxVolume + '%';
+}
+function updateMusicVolume(val){
+    settings.musicVolume = parseInt(val);
+    localStorage.setItem('musicVolume', settings.musicVolume);
+    musicVolume = settings.musicVolume / 100 * 0.24; // max masterGain ~0.24
+    if(backgroundMusic && backgroundMusic.masterGain){
+        backgroundMusic.masterGain.gain.value = musicVolume;
+    }
+    updateMusicVolDisplay();
+    // Update pause screen slider too
+    const pauseSlider = document.getElementById('pause-music-vol');
+    if(pauseSlider) pauseSlider.value = settings.musicVolume;
+}
+function updateMusicVolDisplay(){
+    const el = document.getElementById('music-vol-display');
+    const pEl = document.getElementById('pause-music-display');
+    if(el) el.textContent = settings.musicVolume + '%';
+    if(pEl) pEl.textContent = settings.musicVolume + '%';
 }
 
 function setGraphicsQuality(quality){
@@ -641,6 +796,142 @@ function openSettings(){
 function closeSettings(){
     document.getElementById('settings-screen').style.display='none';
     document.getElementById('start-screen').style.display='flex';
+}
+
+// AUTO-FIRE
+let autoFireActive = false;
+function toggleAutoFire(){
+    settings.autoFire = !settings.autoFire;
+    localStorage.setItem('autoFireEnabled', settings.autoFire);
+    const btn = document.getElementById('auto-fire-btn');
+    if(btn) btn.classList.toggle('active', settings.autoFire);
+    const toggle = document.getElementById('setting-autofire');
+    if(toggle) toggle.classList.toggle('on', settings.autoFire);
+    showNotification(`AUTO FIRE ${settings.autoFire ? 'ON' : 'OFF'}`, 'info');
+}
+
+// TUTORIAL
+function openTutorial(){
+    const prev = document.getElementById('start-screen').style.display === 'flex' ? 'start-screen' :
+                 document.getElementById('pause-screen').style.display === 'flex' ? 'pause-screen' :
+                 document.getElementById('main-hub').style.display === 'flex' ? 'main-hub' : 'start-screen';
+    document.getElementById('tutorial-screen').style.display = 'flex';
+    document.getElementById('tutorial-screen').dataset.prevScreen = prev;
+    if(prev === 'start-screen') document.getElementById('start-screen').style.display = 'none';
+}
+function closeTutorial(){
+    const prev = document.getElementById('tutorial-screen').dataset.prevScreen || 'start-screen';
+    document.getElementById('tutorial-screen').style.display = 'none';
+    const el = document.getElementById(prev);
+    if(el) el.style.display = 'flex';
+}
+
+// PAUSE SETTINGS
+function openPauseSettings(){
+    document.getElementById('pause-screen').style.display='none';
+    document.getElementById('settings-screen').style.display='flex';
+    initSettingsUI();
+    // When closing settings from pause, go back to pause
+    closeSettings = function(){
+        document.getElementById('settings-screen').style.display='none';
+        document.getElementById('pause-screen').style.display='flex';
+    };
+}
+// Normal closeSettings behavior (restored by backToHub when overridden by openPauseSettings)
+
+// FPS COUNTER
+let fpsFrameCount = 0;
+let fpsLastTime = performance.now();
+let currentFPS = 60;
+function updateFPSCounter(){
+    fpsFrameCount++;
+    const now = performance.now();
+    const delta = now - fpsLastTime;
+    if(delta >= 500){
+        currentFPS = Math.round((fpsFrameCount / delta) * 1000);
+        fpsFrameCount = 0;
+        fpsLastTime = now;
+        const el = document.getElementById('fps-counter');
+        if(el && settings.showFPS) el.textContent = currentFPS + ' FPS';
+    }
+}
+
+// MINIMAP
+const minimapCanvas = document.getElementById('minimapCanvas');
+const mmCtx = minimapCanvas ? minimapCanvas.getContext('2d') : null;
+function drawMinimap(){
+    if(!mmCtx || gameState !== 'PLAYING') return;
+    mmCtx.clearRect(0,0,120,120);
+    mmCtx.fillStyle = 'rgba(0,10,30,0.7)';
+    mmCtx.fillRect(0,0,120,120);
+    const sx = 120/width, sy = 120/height;
+    // Draw enemies as red dots
+    for(const e of enemies){
+        mmCtx.fillStyle = e.isBoss ? '#ff8800' : '#ff4444';
+        const r = e.isBoss ? 4 : 2;
+        mmCtx.beginPath();
+        mmCtx.arc(e.x*sx, e.y*sy, r, 0, Math.PI*2);
+        mmCtx.fill();
+    }
+    // Draw boss as large orange dot
+    if(boss){
+        mmCtx.fillStyle = '#ff8800';
+        mmCtx.beginPath();
+        mmCtx.arc(boss.x*sx, boss.y*sy, 5, 0, Math.PI*2);
+        mmCtx.fill();
+    }
+    // Draw player as blue dot
+    if(player){
+        mmCtx.fillStyle = '#00d2ff';
+        mmCtx.beginPath();
+        mmCtx.arc(player.x*sx, player.y*sy, 3, 0, Math.PI*2);
+        mmCtx.fill();
+    }
+    // Draw guardian as gold dot
+    if(guardian){
+        mmCtx.fillStyle = 'gold';
+        mmCtx.beginPath();
+        mmCtx.arc(guardian.x*sx, guardian.y*sy, 4, 0, Math.PI*2);
+        mmCtx.fill();
+    }
+}
+
+// ENEMY HEALTH BARS (drawn on main canvas)
+function drawEnemyHPBar(e){
+    if(e.hp >= e.maxHp && !e.isBoss) return; // Only show when damaged
+    const barW = e.isBoss ? 100 : 30;
+    const barH = e.isBoss ? 8 : 4;
+    const pct = Math.max(0, e.hp / e.maxHp);
+    const hpColor = pct > 0.5 ? `hsl(${pct*120},100%,50%)` : pct > 0.25 ? '#ffaa00' : '#ff2200';
+    ctx.fillStyle = '#222';
+    ctx.fillRect(e.x - barW/2, e.y - e.r - (e.isBoss ? 30 : 12), barW, barH);
+    ctx.fillStyle = hpColor;
+    ctx.fillRect(e.x - barW/2, e.y - e.r - (e.isBoss ? 30 : 12), barW * pct, barH);
+}
+
+// BOSS HEALTH BAR AT TOP OF SCREEN
+function drawBossHPBarTop(){
+    if(!boss && !guardian) return;
+    const target = boss || guardian;
+    if(!target) return;
+    const barW = Math.min(300, width * 0.6);
+    const barH = 10;
+    const x = (width - barW) / 2;
+    const y = 8;
+    const pct = Math.max(0, target.hp / target.maxHp);
+    const hpColor = pct > 0.5 ? `hsl(${pct*120},100%,50%)` : pct > 0.25 ? '#ffaa00' : '#ff2200';
+    ctx.fillStyle = 'rgba(0,0,0,0.6)';
+    ctx.fillRect(x, y, barW, barH);
+    ctx.fillStyle = hpColor;
+    ctx.fillRect(x, y, barW * pct, barH);
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x, y, barW, barH);
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 9px Segoe UI';
+    ctx.textAlign = 'center';
+    ctx.fillText((boss ? '⚠ BOSS' : '👑 GUARDIAN') + ' HP: ' + Math.ceil(target.hp) + '/' + target.maxHp, width/2, y + barH + 12);
+    ctx.textAlign = 'start';
 }
 
 // Override showNotification based on settings
@@ -715,6 +1006,7 @@ function closeCustomAlert(){
 }
 
 // AUTO-SAVE
+let lastSaveIndicatorTime = 0;
 function autoSave(){
     localStorage.setItem('totalCoins', totalCoins);
     localStorage.setItem('hiScore', hiScore);
@@ -726,8 +1018,19 @@ function autoSave(){
     localStorage.setItem('gemstones', gemstones);
     localStorage.setItem('ownedSkins', JSON.stringify(ownedSkins));
     localStorage.setItem('achievements', JSON.stringify(achievements));
+    showSaveIndicator();
 }
 setInterval(autoSave, 30000);
+
+function showSaveIndicator(){
+    const now = Date.now();
+    if(now - lastSaveIndicatorTime < 5000) return; // Max once per 5 seconds
+    lastSaveIndicatorTime = now;
+    const el = document.getElementById('save-indicator');
+    if(!el) return;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 1200);
+}
 
 // DAILY REWARD
 let lastDailyClaim = localStorage.getItem('lastDailyClaim') || 0;
@@ -1693,6 +1996,13 @@ function backToHub(){
     document.getElementById('update-log-screen').style.display='none';
     document.getElementById('start-screen').style.display='none';
     document.getElementById('settings-screen').style.display='none';
+    document.getElementById('tutorial-screen').style.display='none';
+    document.getElementById('reset-modal').style.display='none';
+    // Restore normal closeSettings behavior
+    closeSettings = function(){
+        document.getElementById('settings-screen').style.display='none';
+        document.getElementById('start-screen').style.display='flex';
+    };
     updateHubUI();
 }
 function updateHubUI(){
@@ -1726,13 +2036,16 @@ function backToGameSelect(){
     gameState='MENU';
     isPaused=false;
     if(player) player=null;
-    ['game-over','pause-screen','ui-hud','score-hud','combo-small','od-btn','pause-btn','powerup-bar','wave-banner','boss-warning','event-banner','ascend-screen','start-screen','game-timer','rank-badge','combo-meter'].forEach(id=>{
+    ['game-over','pause-screen','ui-hud','score-hud','combo-small','od-btn','pause-btn','powerup-bar','wave-banner','boss-warning','event-banner','ascend-screen','start-screen','game-timer','rank-badge','combo-meter','wave-progress'].forEach(id=>{
         const el=document.getElementById(id);
         if(el) el.style.display='none';
     });
     document.getElementById('ability-btns').style.display='none';
     document.getElementById('vignette').style.display='none';
     document.getElementById('crosshair').style.display='none';
+    document.getElementById('minimapCanvas').style.display='none';
+    document.getElementById('auto-fire-btn').style.display='none';
+    document.getElementById('fps-counter').style.display='none';
     document.getElementById('game-select-screen').style.display='flex';
 }
 function updateMainMenuUI(){
@@ -1742,9 +2055,14 @@ function updateMainMenuUI(){
     updateSkinProgressUI();
 }
 function confirmReset(){
-    if(confirm('⚠️ אזהרה! פעולה זו תאפס את כל השדרוגים בחנות:\n- Fire Rate, Damage, Shield, Drones, Spread, Laser, Bombs\n\nכל הכסף שהושקע יוחזר לך!\n\nהישגים, שיאים וסקין מוזהב יישארו.\n\nהאם אתה בטוח?')){
-        resetUpgradesOnly();
-    }
+    document.getElementById('reset-modal').style.display = 'flex';
+}
+function confirmResetAction(){
+    document.getElementById('reset-modal').style.display = 'none';
+    resetUpgradesOnly();
+}
+function closeResetModal(){
+    document.getElementById('reset-modal').style.display = 'none';
 }
 function resetUpgradesOnly(){
     let refund = 0;
@@ -2589,7 +2907,8 @@ function playBeep(freq,dur,vol,type='square',freqEnd){
         o.connect(g);g.connect(audioCtx.destination);
         o.type=type;o.frequency.setValueAtTime(freq,audioCtx.currentTime);
         if(freqEnd) o.frequency.exponentialRampToValueAtTime(freqEnd,audioCtx.currentTime+dur);
-        g.gain.setValueAtTime(vol,audioCtx.currentTime);
+        let scaledVol = vol * (settings.sfxVolume / 100);
+        g.gain.setValueAtTime(scaledVol,audioCtx.currentTime);
         g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+dur);
         o.start();o.stop(audioCtx.currentTime+dur);
     }catch(e){}
@@ -3491,10 +3810,17 @@ function startGame(){
     player=new Player();
     document.getElementById('start-screen').style.display='none';
     document.getElementById('ascend-screen').style.display='none';
-    ['ui-hud','score-hud','combo-small','powerup-bar','pause-btn','game-timer','rank-badge','combo-meter'].forEach(id=>document.getElementById(id).style.display='block');
+    ['ui-hud','score-hud','combo-small','powerup-bar','pause-btn','game-timer','rank-badge','combo-meter','wave-progress'].forEach(id=>document.getElementById(id).style.display='block');
     document.getElementById('od-btn').style.display='none';
     document.getElementById('ability-btns').style.display='none';
     document.getElementById('crosshair').style.display='block';
+    // New UI elements
+    document.getElementById('minimapCanvas').style.display = 'block';
+    document.getElementById('auto-fire-btn').style.display = 'block';
+    if(settings.autoFire) document.getElementById('auto-fire-btn').classList.add('active');
+    else document.getElementById('auto-fire-btn').classList.remove('active');
+    if(settings.showFPS) document.getElementById('fps-counter').style.display = 'block';
+    else document.getElementById('fps-counter').style.display = 'none';
     startWave(1);
     
     if(timerInterval) clearInterval(timerInterval);
@@ -3534,13 +3860,16 @@ function quitToMenu(){
     if(player) player=null;
     if(timerInterval) clearInterval(timerInterval);
     if(animationId) cancelAnimationFrame(animationId);
-    ['game-over','pause-screen','ui-hud','score-hud','combo-small','od-btn','pause-btn','powerup-bar','wave-banner','boss-warning','event-banner','ascend-screen','start-screen','game-timer','rank-badge','combo-meter'].forEach(id=>{
+    ['game-over','pause-screen','ui-hud','score-hud','combo-small','od-btn','pause-btn','powerup-bar','wave-banner','boss-warning','event-banner','ascend-screen','start-screen','game-timer','rank-badge','combo-meter','wave-progress'].forEach(id=>{
         const el=document.getElementById(id);
         if(el) el.style.display='none';
     });
     document.getElementById('ability-btns').style.display='none';
     document.getElementById('vignette').style.display='none';
     document.getElementById('crosshair').style.display='none';
+    document.getElementById('minimapCanvas').style.display='none';
+    document.getElementById('auto-fire-btn').style.display='none';
+    document.getElementById('fps-counter').style.display='none';
     document.getElementById('main-hub').style.display='flex';
     updateHubUI();
     
@@ -3605,9 +3934,12 @@ function gameOver(){
     localStorage.setItem('totalCoins',totalCoins);localStorage.setItem('hiScore',hiScore);localStorage.setItem('totalKills',totalKills);
     if(timerInterval) clearInterval(timerInterval);
     if(animationId) cancelAnimationFrame(animationId);
-    ['ui-hud','score-hud','od-btn','combo-small','pause-btn','powerup-bar','boss-warning','wave-banner','event-banner','ascend-screen','game-timer','rank-badge','combo-meter'].forEach(id=>document.getElementById(id).style.display='none');
+    ['ui-hud','score-hud','od-btn','combo-small','pause-btn','powerup-bar','boss-warning','wave-banner','event-banner','ascend-screen','game-timer','rank-badge','combo-meter','wave-progress'].forEach(id=>document.getElementById(id).style.display='none');
     document.getElementById('ability-btns').style.display='none';
     document.getElementById('vignette').style.display='none';
+    document.getElementById('minimapCanvas').style.display='none';
+    document.getElementById('auto-fire-btn').style.display='none';
+    document.getElementById('fps-counter').style.display='none';
     document.getElementById('game-over').style.display='flex';
     const isNew=score>=hiScore&&score>0;
     document.getElementById('final-stats').innerHTML=
@@ -3818,7 +4150,8 @@ function loop(){
         if(prismActive) fr*=0.6;
         if(doppelgangerActive) fr*=0.8;
         fr /= skinFireRateMultiplier;
-        if(Date.now()-lastFire>fr){ fireBullets(); let maxDrones=Math.min(400, droneCount); for(let i=0;i<maxDrones;i++){ const a=(Date.now()/400)+(i*Math.PI*2/maxDrones); if(Math.random()<0.3) bullets.push(new Bullet(player.x+Math.cos(a)*55,player.y+Math.sin(a)*45,Math.ceil(damageLevel*0.55),'#00ffaa')); } }
+        // Auto-fire: if enabled, fire automatically; otherwise only fire on click/tap
+        if(settings.autoFire && Date.now()-lastFire>fr){ fireBullets(); let maxDrones=Math.min(400, droneCount); for(let i=0;i<maxDrones;i++){ const a=(Date.now()/400)+(i*Math.PI*2/maxDrones); if(Math.random()<0.3) bullets.push(new Bullet(player.x+Math.cos(a)*55,player.y+Math.sin(a)*45,Math.ceil(damageLevel*0.55),'#00ffaa')); } }
 
         checkEventTrigger();
 
@@ -3921,6 +4254,9 @@ function loop(){
                 if(Math.hypot(b.x-e.x,b.y-e.y)<e.r){
                     if(!b.isLaser) hitBullets.add(j);
                     e.hp-=b.p;
+                    // Floating damage number
+                    const isCrit = b.p > damageLevel * 1.5;
+                    floats.push({txt:'-'+Math.ceil(b.p), x:e.x+(Math.random()-0.5)*20, y:e.y-e.r-5, l:0.8, c:isCrit?'#ffaa00':'#ffffff', size:isCrit?14:10});
                     if(e.hp<=0){
                         destroyed=true; sfxExplode();
                         const cnt=e.isBoss?25:12;
@@ -4185,6 +4521,29 @@ function loop(){
         updateDailyMissionProgress('gem', 0);
         if(waveNoDamage) updateDailyMissionProgress('perfect', waveNoDamage ? 1 : 0);
         updateDailyMissionProgress('crit', criticalHitsCount);
+
+        // === NEW UI/QOL UPDATES ===
+        // Wave Progress Bar
+        const wpEl = document.getElementById('wave-progress');
+        const wpFill = document.getElementById('wave-progress-fill');
+        const wpText = document.getElementById('wave-progress-text');
+        if(wpEl && wpFill && wpText){
+            const wpPct = Math.min(100, (waveKills / waveKillGoal) * 100);
+            wpFill.style.width = wpPct + '%';
+            wpText.textContent = waveKills + '/' + waveKillGoal + ' KILLS';
+        }
+
+        // Enemy Health Bars (draw on canvas)
+        for(const e of enemies){ drawEnemyHPBar(e); }
+
+        // Boss HP Bar at top
+        drawBossHPBarTop();
+
+        // Minimap
+        drawMinimap();
+
+        // FPS Counter
+        updateFPSCounter();
     }
     drawCrosshair(mouseX,mouseY);
 }
@@ -4194,8 +4553,8 @@ window.addEventListener('resize',()=>{ width=canvas.width=window.innerWidth; hei
 window.dispatchEvent(new Event('resize'));
 canvas.addEventListener('mousemove',e=>{ mouseX=e.clientX; mouseY=e.clientY; if(gameState==='PLAYING' && player){ player.tx=e.clientX; player.ty=e.clientY-50; } });
 canvas.addEventListener('touchmove',e=>{ e.preventDefault(); if(gameState==='PLAYING' && player){ mouseX=e.touches[0].clientX; mouseY=e.touches[0].clientY; player.tx=e.touches[0].clientX; player.ty=e.touches[0].clientY-65; } },{passive:false});
-canvas.addEventListener('touchstart',e=>{ e.preventDefault(); initAudio(); },{passive:false});
-canvas.addEventListener('click',()=>initAudio());
+canvas.addEventListener('touchstart',e=>{ e.preventDefault(); initAudio(); if(gameState==='PLAYING' && !settings.autoFire){ fireBullets(); } },{passive:false});
+canvas.addEventListener('click',()=>{ initAudio(); if(gameState==='PLAYING' && !settings.autoFire){ fireBullets(); } });
 window.addEventListener('keydown',e=>{
     if(e.key==='Escape' && (gameState==='PLAYING'||gameState==='PAUSED')) togglePause();
     if((e.key==='q'||e.key==='Q') && gameState==='PLAYING') useBomb();
