@@ -254,6 +254,14 @@
 .hub-btn-reward:hover { transform: scale(1.05); }
 .hub-version-badge { display: inline-block; background: linear-gradient(135deg, #ff66ff, #8e44ad); border-radius: 15px; padding: 3px 15px; font-size: 12px; font-weight: bold; animation: versionPulse 3s ease-in-out infinite; }
 @keyframes versionPulse { 0%,100% { box-shadow: 0 0 5px #ff66ff; } 50% { box-shadow: 0 0 15px #ff66ff; } }
+.streak-badge { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, rgba(255,100,0,0.3), rgba(255,50,0,0.2)); border: 1px solid #ff6600; border-radius: 20px; padding: 6px 14px; font-size: 14px; font-weight: bold; color: #ffaa00; animation: streakGlow 2s ease-in-out infinite; margin: 8px 0; }
+@keyframes streakGlow { 0%,100% { box-shadow: 0 0 8px rgba(255,100,0,0.4); } 50% { box-shadow: 0 0 16px rgba(255,150,0,0.7); } }
+.streak-popup { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); background: linear-gradient(135deg, #1a0800, #000); border: 2px solid #ff6600; border-radius: 16px; padding: 20px; min-width: 280px; max-width: 400px; z-index: 3000; text-align: center; display: none; flex-direction: column; gap: 10px; animation: streakPopIn 0.4s ease-out; }
+@keyframes streakPopIn { 0% { transform: translate(-50%,-50%) scale(0.5); opacity:0; } 100% { transform: translate(-50%,-50%) scale(1); opacity:1; } }
+.streak-popup h2 { color: #ffaa00; margin: 0; }
+.streak-reward-item { background: rgba(255,100,0,0.15); border: 1px solid #ff660066; border-radius: 8px; padding: 6px 12px; margin: 4px 0; font-size: 13px; color: #ffcc00; }
+.streak-claim-btn { background: linear-gradient(135deg, #ff6600, #ff9900); border: none; color: #000; padding: 10px 25px; border-radius: 25px; font-weight: 900; cursor: pointer; font-size: 14px; transition: 0.2s; margin-top: 5px; }
+.streak-claim-btn:hover { transform: scale(1.05); box-shadow: 0 0 15px rgba(255,100,0,0.5); }
     </style>
 </head>
 <body>
@@ -290,9 +298,9 @@
         <button class="hub-btn-hero" onclick="openGameSelect()">🚀 PLAY NOW</button>
     </div>
     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:10px;">
-        <button class="hub-btn" onclick="openUpdateLog()">📜 UPDATE LOG</button>
-        <button class="hub-btn" onclick="openTutorial()">🎮 HOW TO PLAY</button>
-        <button class="hub-btn-reward" onclick="claimDailyReward()">🎁 DAILY REWARD</button>
+        <button class="hub-btn" onclick="openUpdateLog()" data-i18n="update_log">📜 UPDATE LOG</button>
+        <button class="hub-btn" onclick="openTutorial()" data-i18n="how_to_play">🎮 HOW TO PLAY</button>
+        <button class="hub-btn-reward" onclick="claimDailyReward()" data-i18n="daily_reward">🎁 DAILY REWARD</button>
     </div>
     <div class="hub-divider"></div>
     <div class="hub-section">
@@ -304,6 +312,7 @@
         <div id="hub-skin-progress-bar" style="width:100%;height:6px;background:#333;border-radius:3px;margin:8px auto;overflow:hidden;"><div id="hub-skin-progress-fill" style="height:100%;width:0%;background:linear-gradient(90deg,gold,#ffcc44);transition:width 0.3s;"></div></div>
         <div id="hub-skin-percent" style="font-size:10px;color:#aaa;">0/40 ACHIEVEMENTS</div>
     </div>
+    <div id="streak-badge-container" style="text-align:center;margin:5px auto;"></div>
     <div class="stats-panel" style="width:90%;max-width:450px;margin:10px auto;">
         <div>🎯 CRITS: <span id="stat-crits">0</span> (<span id="stat-crit-rate">15</span>%)</div>
         <div>💥 DAMAGE: <span id="stat-damage">0</span></div>
@@ -420,11 +429,11 @@
         <div id="skin-progress-bar"><div id="skin-progress-fill"></div></div>
         <div id="skin-percent" style="font-size:9px;color:#aaa;">0/40 ACHIEVEMENTS</div>
     </div>
-    <button class="btn" onclick="startGame()">🚀 ENGAGE</button>
-    <button class="btn" style="border-color:#ff00ff;" onclick="openShop()">⚙️ UPGRADES</button>
-    <button class="btn" style="border-color:#ff66ff;" onclick="openRNGShop()">🎲 LOOTBOXES</button>
-    <button class="btn" style="border-color:#00d2ff;" onclick="openTutorial()">🎮 HOW TO PLAY</button>
-    <button class="btn" style="border-color:#888;margin-bottom:30px;" onclick="backToGameSelect()">← BACK</button>
+    <button class="btn" onclick="startGame()" data-i18n="engage">🚀 ENGAGE</button>
+    <button class="btn" style="border-color:#ff00ff;" onclick="openShop()" data-i18n="upgrades">⚙️ UPGRADES</button>
+    <button class="btn" style="border-color:#ff66ff;" onclick="openRNGShop()" data-i18n="lootboxes">🎲 LOOTBOXES</button>
+    <button class="btn" style="border-color:#00d2ff;" onclick="openTutorial()" data-i18n="how_to_play">🎮 HOW TO PLAY</button>
+    <button class="btn" style="border-color:#888;margin-bottom:30px;" onclick="backToGameSelect()" data-i18n="back">← BACK</button>
     <div style="color:#888;font-size:8px;margin-top:8px;margin-bottom:20px;">MOUSE/TOUCH | ESC | Q bomb | O overdrive</div>
     <div id="ach-side-btn" class="side-btn" onclick="openAchievements()">🏆</div>
     <div id="events-side-btn" class="side-btn" onclick="openEvents()">📋</div>
@@ -433,14 +442,14 @@
 </div>
 
 <div id="skins-screen" class="overlay">
-    <h2 style="color:#ff66ff;">🎨 SKIN COLLECTION 🎨</h2>
+    <h2 style="color:#ff66ff;" data-i18n="skins">🎨 SKIN COLLECTION 🎨</h2>
     <div class="skins-grid" id="skins-grid-container"></div>
     <button class="btn" onclick="closeSkins()" style="margin-bottom:30px;">← BACK</button>
 </div>
 
 <div id="rng-shop-screen" class="overlay">
-    <h2 style="color:#ff66ff;">🎲 LOOTBOXES & REWARDS 🎲</h2>
-    <div style="margin:10px;">💎 YOUR GEMSTONES: <span id="rng-gems" style="color:#ffcc00;font-size:24px;">0</span></div>
+    <h2 style="color:#ff66ff;" data-i18n="lootboxes">🎲 LOOTBOXES & REWARDS 🎲</h2>
+    <div style="margin:10px;">💎 <span data-i18n="your_gemstones">YOUR GEMSTONES</span>: <span id="rng-gems" style="color:#ffcc00;font-size:24px;">0</span></div>
     <div class="shop-grid" style="grid-template-columns:1fr 1fr;max-width:500px;">
         <div class="card rarity-common" onclick="openLootbox('common')"><div style="font-size:20px;">📦</div><div>COMMON LOOTBOX</div><div style="color:#4287f5;">🔵 COMMON</div><div style="color:gold;">50 💎</div><div style="font-size:9px;color:#aaa;">פריטים נדירים בסיסיים</div></div>
         <div class="card rarity-rare" onclick="openLootbox('rare')"><div style="font-size:20px;">📦</div><div>RARE LOOTBOX</div><div style="color:#42f5b6;">🟢 RARE</div><div style="color:gold;">150 💎</div><div style="font-size:9px;color:#aaa;">סיכוי לפריטים טובים יותר</div></div>
@@ -449,9 +458,9 @@
         <div class="card rarity-mythic" onclick="openLootbox('mythic')"><div style="font-size:20px;">📦</div><div>MYTHIC LOOTBOX</div><div style="color:#f54242;">🔴 MYTHIC</div><div style="color:gold;">2500 💎</div><div style="font-size:9px;color:#aaa;">פריטים מיתיים נדירים!</div></div>
         <div class="card rarity-ultra" onclick="openLootbox('ultra')"><div style="font-size:20px;">👑</div><div>ULTRA MYTHIC BOX</div><div style="color:#f5e642;">💎 ULTRA MYTHIC</div><div style="color:gold;">10000 💎</div><div style="font-size:9px;color:#aaa;">הפריטים הנדירים ביותר! כמות מוגבלת!</div></div>
     </div>
-    <h3 style="margin-top:20px;color:#ffaa00;">🎁 BUY INDIVIDUAL REWARDS</h3>
+    <h3 style="margin-top:20px;color:#ffaa00;" data-i18n="buy_rewards">🎁 BUY INDIVIDUAL REWARDS</h3>
     <div class="shop-grid" style="grid-template-columns:1fr 1fr;max-width:500px;" id="individual-rewards"></div>
-    <button class="btn" onclick="closeRNGShop()" style="margin-bottom:30px;">← BACK</button>
+    <button class="btn" onclick="closeRNGShop()" style="margin-bottom:30px;" data-i18n="back">← BACK</button>
 </div>
 
 <div id="lootbox-animation" class="lootbox-animation">
@@ -465,8 +474,8 @@
     <p style="font-size:16px;margin:10px;">You have reached <span id="ascend-wave" style="color:#00ffaa;font-weight:bold;">100</span>!</p>
     <p>Do you wish to continue into <span style="color:#ffcc00;">ENDLESS MODE</span>?</p>
     <p style="font-size:12px;color:#aaa;">• Enemies get stronger every wave<br>• No more forced bosses<br>• Infinite progression<br>• Special achievements await!</p>
-    <button class="btn btn-ascend" onclick="continueEndless()">✨ YES, ASCEND ✨</button>
-    <button class="btn" onclick="quitToMenu()">BACK TO MENU</button>
+    <button class="btn btn-ascend" onclick="continueEndless()" data-i18n="yes_ascend">✨ YES, ASCEND ✨</button>
+    <button class="btn" onclick="quitToMenu()" data-i18n="main_menu">BACK TO MENU</button>
 </div>
 
 <!-- GAME UI -->
@@ -506,7 +515,7 @@
 
 <!-- TUTORIAL SCREEN -->
 <div id="tutorial-screen" class="tutorial-screen">
-    <h2>🎮 HOW TO PLAY</h2>
+    <h2 data-i18n="how_to_play">🎮 HOW TO PLAY</h2>
     <div class="tutorial-row"><span>Move Ship</span><span class="tutorial-key">🖱️ MOUSE / TOUCH</span></div>
     <div class="tutorial-row"><span>Shoot</span><span class="tutorial-key">CLICK / TAP</span></div>
     <div class="tutorial-row"><span>Auto-Fire</span><span class="tutorial-key">🔫 BTN / SETTINGS</span></div>
@@ -523,23 +532,23 @@
 </div>
 
 <div id="shop-screen" class="overlay">
-    <h2 style="color:#00d2ff;font-size:1.3rem;">🚀 GALACTIC DEFENDER - TECH HANGAR</h2>
+    <h2 style="color:#00d2ff;font-size:1.3rem;" data-i18n="shop">🚀 GALACTIC DEFENDER - TECH HANGAR</h2>
     <div id="shop-money" style="color:gold;font-size:16px;">CREDITS: 0</div>
     <div class="shop-tabs">
-        <button class="shop-tab active" onclick="switchShopTab('weapons')">🔫 Weapons</button>
-        <button class="shop-tab" onclick="switchShopTab('shields')">🛡️ Shields</button>
-        <button class="shop-tab" onclick="switchShopTab('special')">✨ Special Abilities</button>
+        <button class="shop-tab active" onclick="switchShopTab('weapons')" data-i18n="weapons">🔫 Weapons</button>
+        <button class="shop-tab" onclick="switchShopTab('shields')" data-i18n="shields">🛡️ Shields</button>
+        <button class="shop-tab" onclick="switchShopTab('special')" data-i18n="special_abilities">✨ Special Abilities</button>
     </div>
     <div class="shop-grid" id="shop-grid-container"></div>
     <div id="shop-special-section"></div>
-    <button class="btn" onclick="closeShop()" style="margin-bottom:30px;">← BACK</button>
+    <button class="btn" onclick="closeShop()" style="margin-bottom:30px;" data-i18n="back">← BACK</button>
     <div class="reset-section" style="margin-top:15px;margin-bottom:30px;">
-        <button class="btn btn-danger" style="padding:5px 15px;font-size:10px;" onclick="confirmReset()">🔄 RESET UPGRADES (Refund)</button>
+        <button class="btn btn-danger" style="padding:5px 15px;font-size:10px;" onclick="confirmReset()" data-i18n="reset_upgrades">🔄 RESET UPGRADES (Refund)</button>
     </div>
 </div>
 
 <div id="achievements-screen" class="overlay">
-    <h2 style="color:gold;">🏆 ACHIEVEMENTS (310+ TOTAL)</h2>
+    <h2 style="color:gold;" data-i18n="achievements">🏆 ACHIEVEMENTS (310+ TOTAL)</h2>
     <div class="ach-unlocked-count" id="ach-unlocked-text">🏆 <span id="ach-unlocked-num">0</span> / <span id="ach-total-num">0</span> UNLOCKED</div>
     <div class="ach-progress-bar-total"><div class="ach-progress-fill-total" id="ach-total-progress-fill"></div></div>
     <div class="ach-filter-tabs" id="ach-filter-tabs">
@@ -555,16 +564,16 @@
 </div>
 
 <div id="events-screen" class="overlay">
-    <h2 style="color:#ff00ff;">📋 EVENT LIST (40 EVENTS)</h2>
+    <h2 style="color:#ff00ff;" data-i18n="events">📋 EVENT LIST (40 EVENTS)</h2>
     <div class="events-grid" id="events-list-container"></div>
     <button class="btn" onclick="closeEvents()" style="margin-bottom:30px;">BACK</button>
 </div>
 
 <div id="pause-screen" class="overlay">
     <h2 style="color:#00d2ff;" data-i18n="paused">PAUSED</h2>
-    <button class="btn" onclick="togglePause()">▶ RESUME (ESC)</button>
-    <button class="btn" style="border-color:#00ffaa;" onclick="openPauseSettings()">⚙️ SETTINGS</button>
-    <button class="btn" style="border-color:#ff0044;" onclick="quitToMenu()">MAIN MENU</button>
+    <button class="btn" onclick="togglePause()" data-i18n="resume">▶ RESUME (ESC)</button>
+    <button class="btn" style="border-color:#00ffaa;" onclick="openPauseSettings()" data-i18n="settings">⚙️ SETTINGS</button>
+    <button class="btn" style="border-color:#ff0044;" onclick="quitToMenu()" data-i18n="main_menu">MAIN MENU</button>
     <div style="margin-top:15px;display:flex;flex-direction:column;align-items:center;gap:4px;">
         <div class="pause-volume-row"><span>🔊 SFX</span><input type="range" id="pause-sfx-vol" class="volume-slider" min="0" max="100" value="80" oninput="updateSfxVolume(this.value)"><span id="pause-sfx-display" style="font-size:9px;color:#00ffaa;min-width:30px;">80%</span></div>
         <div class="pause-volume-row"><span>🎵 MUSIC</span><input type="range" id="pause-music-vol" class="volume-slider" min="0" max="100" value="50" oninput="updateMusicVolume(this.value)"><span id="pause-music-display" style="font-size:9px;color:#ff66ff;min-width:30px;">50%</span></div>
@@ -700,7 +709,91 @@ const TRANSLATIONS = {
         lootbox_mythic: "MYTHIC LOOTBOX",
         lootbox_ultra: "ULTRA MYTHIC BOX",
         buy_rewards: "BUY INDIVIDUAL REWARDS",
-        your_gemstones: "YOUR GEMSTONES"
+        your_gemstones: "YOUR GEMSTONES",
+        // Shop items
+        shop_stardust: 'STARDUST',
+        shop_stardust_desc: '+10% ALL STATS',
+        shop_guardian: 'GUARDIAN ANGEL',
+        shop_guardian_desc: 'Death immunity once',
+        shop_powercore: 'POWER CORE',
+        shop_powercore_desc: '+5% DAMAGE',
+        shop_cosmic: 'COSMIC ESSENCE',
+        shop_cosmic_desc: '+3% FIRE RATE',
+        shop_ironwill: 'IRON WILL',
+        shop_ironwill_desc: '50% DAMAGE REDUCTION',
+        shop_timedistortion: 'TIME DISTORTION',
+        shop_timedistortion_desc: '30% SLOW ENEMIES',
+        shop_crystalheart: 'CRYSTAL HEART',
+        shop_crystalheart_desc: '2x GEMSTONES',
+        shop_max_charges: 'Maximum charges reached!',
+        shop_purchased: 'purchased!',
+        shop_not_enough: 'Not enough credits!',
+        shop_remaining: 'remaining',
+        shop_charges: 'charges',
+        // Notifications
+        noti_music_on: 'Music ON',
+        noti_music_off: 'Music OFF',
+        noti_setting_on: '{0} ON',
+        noti_setting_off: '{0} OFF',
+        noti_graphics: 'Graphics set to {0}',
+        noti_autofire_on: 'AUTO FIRE ON',
+        noti_autofire_off: 'AUTO FIRE OFF',
+        noti_daily_reward: 'Daily Reward: +{0} GEMSTONES!',
+        noti_daily_wait: 'Daily reward available in {0} hours',
+        noti_mission_complete: 'Mission Complete: {0}! +{1} GEMSTONES!',
+        noti_rank_up: 'RANK UP! Reached Rank {0}! +{1}% bonus!',
+        noti_credits_saved: '+{0} credits saved!',
+        noti_streak_claim: 'Day {0} streak! Reward claimed!',
+        noti_overdrive: 'Overdrive activated!',
+        noti_guardian_saved: 'Guardian Angel saved you! ({0}/3 left)',
+        noti_reset: 'Upgrades reset! Refunded {0} credits',
+        // Alerts
+        alert_guardian_max: 'Maximum Guardian Angel charges (3/3)!',
+        alert_guardian_bought: 'GUARDIAN ANGEL purchased! ({0}/3 charges)',
+        alert_stardust_owned: 'STARDUST already purchased!',
+        alert_stardust_bought: 'STARDUST acquired! +10% to all stats!',
+        alert_not_enough_credits: 'Not enough credits! Need {0}, have {1}',
+        alert_confirm_reset: 'This will reset ALL upgrades and refund your credits. Are you sure?',
+        // HUD
+        hud_score: 'SCORE',
+        hud_rank: 'RANK',
+        hud_kills_label: 'KILLS',
+        hud_wave: 'WAVE',
+        hud_bombs: 'BOMBS',
+        // Game over stats
+        go_new_record: 'NEW!',
+        go_credits_earned: 'CREDITS: +{0}',
+        // Streak
+        streak_title: 'DAILY STREAK',
+        streak_day: 'DAY STREAK',
+        streak_claim: 'CLAIM REWARD',
+        streak_claimed: 'Reward claimed!',
+        streak_broken: 'Streak broken. Start a new one today!',
+        streak_bonus_credits: '+{0} Credits',
+        streak_bonus_gems: '+{0} Gemstones',
+        streak_bonus_lootbox: '+1 Lootbox',
+        // Misc
+        remaining: 'remaining',
+        of: 'of',
+        owned: 'OWNED',
+        equipped: 'EQUIPPED',
+        select_game: 'SELECT GAME',
+        back_to_hub: 'BACK TO HUB',
+        close: 'CLOSE',
+        open: 'OPEN',
+        press_to_play: 'Press to play',
+        classic_game_desc: 'The classic game! Shooting, bosses, events and achievements',
+        coming_soon_desc: 'New game in development... Coming soon!',
+        last_prep: 'In final preparation stages',
+        new_mechanics: 'Coming soon with new mechanics!',
+        still_dev: 'This game is still in development! Coming soon...',
+        play_now: 'PLAY NOW',
+        streak_dedicated: 'DEDICATED',
+        streak_dedicated_desc: 'Play 3 days in a row',
+        streak_committed: 'COMMITTED',
+        streak_committed_desc: 'Play 7 days in a row',
+        streak_loyal: 'LOYAL WARRIOR',
+        streak_loyal_desc: 'Play 30 days in a row'
     },
     he: {
         title: "GALACTIC DEFENDER",
@@ -801,7 +894,91 @@ const TRANSLATIONS = {
         lootbox_mythic: "תיבת שלל מיתית",
         lootbox_ultra: "תיבת אולטרה מיתית",
         buy_rewards: "קנה פרסים בודדים",
-        your_gemstones: "האבנים שלך"
+        your_gemstones: "האבנים שלך",
+        // Shop items
+        shop_stardust: 'אבק כוכבים',
+        shop_stardust_desc: '+10% לכל הסטטים',
+        shop_guardian: 'מלאך שומר',
+        shop_guardian_desc: 'חסינות למוות פעם אחת',
+        shop_powercore: 'ליבת כוח',
+        shop_powercore_desc: '+5% נזק',
+        shop_cosmic: 'מהות קוסמית',
+        shop_cosmic_desc: '+3% קצב ירי',
+        shop_ironwill: 'רצון ברזל',
+        shop_ironwill_desc: '50% הפחתת נזק',
+        shop_timedistortion: 'עיוות זמן',
+        shop_timedistortion_desc: '30% האטת אויבים',
+        shop_crystalheart: 'לב קריסטל',
+        shop_crystalheart_desc: '2x אבני חן',
+        shop_max_charges: 'מקסימום טעינות!',
+        shop_purchased: 'נרכש!',
+        shop_not_enough: 'אין מספיק קרדיטים!',
+        shop_remaining: 'נותרו',
+        shop_charges: 'טעינות',
+        // Notifications
+        noti_music_on: 'מוזיקה פועלת',
+        noti_music_off: 'מוזיקה כבויה',
+        noti_setting_on: '{0} פועל',
+        noti_setting_off: '{0} כבוי',
+        noti_graphics: 'איכות גרפיקה: {0}',
+        noti_autofire_on: 'ירי אוטומטי פועל',
+        noti_autofire_off: 'ירי אוטומטי כבוי',
+        noti_daily_reward: 'פרס יומי: +{0} אבני חן!',
+        noti_daily_wait: 'פרס יומי זמין בעוד {0} שעות',
+        noti_mission_complete: 'משימה הושלמה: {0}! +{1} אבני חן!',
+        noti_rank_up: 'עלית דרגה! דרגה {0}! +{1}% בונוס!',
+        noti_credits_saved: '+{0} קרדיטים נשמרו!',
+        noti_streak_claim: 'רצף יום {0}! פרס נתבע!',
+        noti_overdrive: 'אוברדרייב הופעל!',
+        noti_guardian_saved: 'מלאך שומר הציל אותך! ({0}/3 נותרו)',
+        noti_reset: 'שדרוגים אופסו! הוחזרו {0} קרדיטים',
+        // Alerts
+        alert_guardian_max: 'מקסימום טעינות מלאך שומר (3/3)!',
+        alert_guardian_bought: 'מלאך שומר נרכש! ({0}/3 טעינות)',
+        alert_stardust_owned: 'אבק כוכבים כבר נרכש!',
+        alert_stardust_bought: 'אבק כוכבים נרכש! +10% לכל הסטטים!',
+        alert_not_enough_credits: 'אין מספיק קרדיטים! צריך {0}, יש לך {1}',
+        alert_confirm_reset: 'זה יאפס את כל השדרוגים ויחזיר את הקרדיטים שלך. האם אתה בטוח?',
+        // HUD
+        hud_score: 'ניקוד',
+        hud_rank: 'דרגה',
+        hud_kills_label: 'הריגות',
+        hud_wave: 'גל',
+        hud_bombs: 'פצצות',
+        // Game over stats
+        go_new_record: 'חדש!',
+        go_credits_earned: 'קרדיטים: +{0}',
+        // Streak
+        streak_title: 'רצף יומי',
+        streak_day: 'רצף ימים',
+        streak_claim: 'תבע פרס',
+        streak_claimed: 'הפרס נתבע!',
+        streak_broken: 'הרצף נשבר. התחל רצף חדש היום!',
+        streak_bonus_credits: '+{0} קרדיטים',
+        streak_bonus_gems: '+{0} אבני חן',
+        streak_bonus_lootbox: '+1 תיבת שלל',
+        // Misc
+        remaining: 'נותרו',
+        of: 'מתוך',
+        owned: 'בבעלות',
+        equipped: 'מצויד',
+        select_game: 'בחר משחק',
+        back_to_hub: 'חזרה למסך הבית',
+        close: 'סגור',
+        open: 'פתח',
+        press_to_play: 'לחץ כדי לשחק',
+        classic_game_desc: 'המשחק הקלאסי! יריות, בוסים, אירועים והישגים',
+        coming_soon_desc: 'משחק חדש בפיתוח... בקרוב!',
+        last_prep: 'בשלבי הכנה אחרונים',
+        new_mechanics: 'בקרוב עם מכניקות חדשות!',
+        still_dev: 'משחק זה עדיין בפיתוח! יגיע בקרוב...',
+        play_now: 'שחק עכשיו',
+        streak_dedicated: 'מסור',
+        streak_dedicated_desc: 'שחק 3 ימים ברצף',
+        streak_committed: 'מחויב',
+        streak_committed_desc: 'שחק 7 ימים ברצף',
+        streak_loyal: 'לוחם נאמן',
+        streak_loyal_desc: 'שחק 30 ימים ברצף'
     },
     ru: {
         title: "GALACTIC DEFENDER",
@@ -902,13 +1079,103 @@ const TRANSLATIONS = {
         lootbox_mythic: "Мифический лутбокс",
         lootbox_ultra: "Ультра Мифический",
         buy_rewards: "Купить награды отдельно",
-        your_gemstones: "Ваши самоцветы"
+        your_gemstones: "Ваши самоцветы",
+        // Shop items
+        shop_stardust: 'ЗВЁЗДНАЯ ПЫЛЬ',
+        shop_stardust_desc: '+10% ко всем характеристикам',
+        shop_guardian: 'АНГЕЛ-ХРАНИТЕЛЬ',
+        shop_guardian_desc: 'Один раз бессмертие при смерти',
+        shop_powercore: 'СИЛОВОЕ ЯДРО',
+        shop_powercore_desc: '+5% УРОН',
+        shop_cosmic: 'КОСМИЧЕСКАЯ СУЩНОСТЬ',
+        shop_cosmic_desc: '+3% СКОРОСТЬ СТРЕЛЬБЫ',
+        shop_ironwill: 'ЖЕЛЕЗНАЯ ВОЛЯ',
+        shop_ironwill_desc: '50% СНИЖЕНИЕ УРОНА',
+        shop_timedistortion: 'ИСКАЖЕНИЕ ВРЕМЕНИ',
+        shop_timedistortion_desc: '30% ЗАМЕДЛЕНИЕ ВРАГОВ',
+        shop_crystalheart: 'КРИСТАЛЬНОЕ СЕРДЦЕ',
+        shop_crystalheart_desc: '2x САМОЦВЕТЫ',
+        shop_max_charges: 'Максимум зарядов!',
+        shop_purchased: 'приобретено!',
+        shop_not_enough: 'Недостаточно кредитов!',
+        shop_remaining: 'осталось',
+        shop_charges: 'зарядов',
+        // Notifications
+        noti_music_on: 'Музыка ВКЛ',
+        noti_music_off: 'Музыка ВЫКЛ',
+        noti_setting_on: '{0} ВКЛ',
+        noti_setting_off: '{0} ВЫКЛ',
+        noti_graphics: 'Качество графики: {0}',
+        noti_autofire_on: 'АВТО-ОГОНЬ ВКЛ',
+        noti_autofire_off: 'АВТО-ОГОНЬ ВЫКЛ',
+        noti_daily_reward: 'Ежедневная награда: +{0} САМОЦВЕТОВ!',
+        noti_daily_wait: 'Ежедневная награда доступна через {0} часов',
+        noti_mission_complete: 'Задание выполнено: {0}! +{1} САМОЦВЕТОВ!',
+        noti_rank_up: 'ПОВЫШЕНИЕ! Достигнут ранг {0}! +{1}% бонус!',
+        noti_credits_saved: '+{0} кредитов сохранено!',
+        noti_streak_claim: 'Серия день {0}! Награда получена!',
+        noti_overdrive: 'Овердрайв активирован!',
+        noti_guardian_saved: 'Ангел-хранитель спас вас! ({0}/3 осталось)',
+        noti_reset: 'Улучшения сброшены! Возвращено {0} кредитов',
+        // Alerts
+        alert_guardian_max: 'Максимум зарядов Ангела-хранителя (3/3)!',
+        alert_guardian_bought: 'Ангел-хранитель приобретён! ({0}/3 зарядов)',
+        alert_stardust_owned: 'Звёздная пыль уже приобретена!',
+        alert_stardust_bought: 'Звёздная пыль приобретена! +10% ко всем характеристикам!',
+        alert_not_enough_credits: 'Недостаточно кредитов! Нужно {0}, у вас {1}',
+        alert_confirm_reset: 'Это сбросит ВСЕ улучшения и вернёт кредиты. Вы уверены?',
+        // HUD
+        hud_score: 'СЧЁТ',
+        hud_rank: 'РАНГ',
+        hud_kills_label: 'УБИЙСТВА',
+        hud_wave: 'ВОЛНА',
+        hud_bombs: 'БОМБЫ',
+        // Game over stats
+        go_new_record: 'НОВЫЙ!',
+        go_credits_earned: 'КРЕДИТЫ: +{0}',
+        // Streak
+        streak_title: 'ЕЖЕДНЕВНАЯ СЕРИЯ',
+        streak_day: 'ДНЕЙ СЕРИЯ',
+        streak_claim: 'ПОЛУЧИТЬ НАГРАДУ',
+        streak_claimed: 'Награда получена!',
+        streak_broken: 'Серия прервана. Начните новую сегодня!',
+        streak_bonus_credits: '+{0} Кредитов',
+        streak_bonus_gems: '+{0} Самоцветов',
+        streak_bonus_lootbox: '+1 Лутбокс',
+        // Misc
+        remaining: 'осталось',
+        of: 'из',
+        owned: 'КУПЛЕНО',
+        equipped: 'ЭКИПИРОВАНО',
+        select_game: 'ВЫБРАТЬ ИГРУ',
+        back_to_hub: 'В ГЛАВНОЕ МЕНЮ',
+        close: 'ЗАКРЫТЬ',
+        open: 'ОТКРЫТЬ',
+        press_to_play: 'Нажмите чтобы играть',
+        classic_game_desc: 'Классическая игра! Стрельба, боссы, события и достижения',
+        coming_soon_desc: 'Новая игра в разработке... Скоро!',
+        last_prep: 'В последних стадиях подготовки',
+        new_mechanics: 'Скоро с новыми механиками!',
+        still_dev: 'Эта игра ещё в разработке! Скоро...',
+        play_now: 'ИГРАТЬ',
+        streak_dedicated: 'ПРЕДАННЫЙ',
+        streak_dedicated_desc: 'Играйте 3 дня подряд',
+        streak_committed: 'НАСТОЙЧИВЫЙ',
+        streak_committed_desc: 'Играйте 7 дней подряд',
+        streak_loyal: 'ВЕРНЫЙ ВОИН',
+        streak_loyal_desc: 'Играйте 30 дней подряд'
     }
 };
 
 function t(key){
     const lang = settings.language || 'en';
     return (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) || (TRANSLATIONS['en'] && TRANSLATIONS['en'][key]) || key;
+}
+
+function tn(key, type, ...args){
+    let msg = t(key);
+    args.forEach((arg, i) => { msg = msg.replace(new RegExp('\\{'+i+'\\}', 'g'), arg); });
+    showNotification(msg, type);
 }
 
 function setLanguage(lang){
@@ -939,6 +1206,30 @@ function applyLanguage(){
     if(typeof updateEventsUI === 'function') updateEventsUI();
     if(typeof updateShopUI === 'function') updateShopUI();
     if(typeof updateDailyMissionsUI === 'function') updateDailyMissionsUI();
+
+    // Update start screen buttons
+    const engageBtn = document.querySelector('[onclick="startGame()"]');
+    if(engageBtn) engageBtn.textContent = '🚀 ' + t('engage');
+    const upgradeBtn = document.querySelector('[onclick="openShop()"]');
+    if(upgradeBtn) upgradeBtn.textContent = '⚙️ ' + t('upgrades');
+    const lootboxBtn = document.querySelector('[onclick="openRNGShop()"]');
+    if(lootboxBtn) lootboxBtn.textContent = '🎲 ' + t('lootboxes');
+
+    // Update pause screen
+    const resumeBtn = document.querySelector('#pause-screen [onclick="togglePause()"]');
+    if(resumeBtn) resumeBtn.textContent = t('resume');
+    const pauseMenuBtn = document.querySelector('#pause-screen [onclick="quitToMenu()"]');
+    if(pauseMenuBtn) pauseMenuBtn.textContent = t('main_menu');
+
+    // Update game over
+    const rebootBtn = document.querySelector('#game-over [onclick="triggerReboot()"]');
+    if(rebootBtn) rebootBtn.textContent = t('re_initialize');
+    const goMenuBtn = document.querySelector('#game-over [onclick="quitToMenu()"]');
+    if(goMenuBtn) goMenuBtn.textContent = t('main_menu');
+
+    // Update streak display
+    const streakText = document.getElementById('streak-day-text');
+    if(streakText) streakText.textContent = t('streak_day');
 }
 
 // ============================================
@@ -1105,12 +1396,10 @@ function toggleMusic() {
     if (pauseToggle) pauseToggle.classList.toggle('music-on', musicEnabled);
     if (musicEnabled) {
         updateMusicBasedOnGameState();
-        if (window.showNotification) showNotification('🎵 Music ON', 'success');
-        else alert('🎵 Music ON');
+        tn(musicEnabled ? 'noti_music_on' : 'noti_music_off', 'success');
     } else {
         stopBackgroundMusic();
-        if (window.showNotification) showNotification('🔇 Music OFF', 'info');
-        else alert('🔇 Music OFF');
+        tn('noti_music_off', 'info');
     }
 }
 
@@ -1164,7 +1453,7 @@ function toggleSetting(setting){
         if(fpsEl) fpsEl.style.display = settings.showFPS ? 'block' : 'none';
     }
     if(setting === 'sound' && !settings.sound && audioCtx){}
-    showNotification(`${setting.toUpperCase()} ${settings[setting] ? 'ON' : 'OFF'}`, 'info');
+    tn(settings[setting] ? 'noti_setting_on' : 'noti_setting_off', 'info', setting.toUpperCase());
 }
 
 function updateSfxVolume(val){
@@ -1203,18 +1492,22 @@ function updateMusicVolDisplay(){
 function setGraphicsQuality(quality){
     settings.graphics = quality;
     localStorage.setItem('graphicsQuality', quality);
-    showNotification(`Graphics set to ${quality.toUpperCase()}`, 'info');
+    tn('noti_graphics', 'info', quality.toUpperCase());
     window.graphicsQuality = quality;
 }
 
 function openSettings(){
+    settingsOpenedFrom = 'start-screen';
     document.getElementById('start-screen').style.display='none';
     document.getElementById('settings-screen').style.display='flex';
     initSettingsUI();
 }
+let settingsOpenedFrom = 'start-screen';
+
 function closeSettings(){
     document.getElementById('settings-screen').style.display='none';
-    document.getElementById('start-screen').style.display='flex';
+    document.getElementById(settingsOpenedFrom).style.display='flex';
+    updateMainMenuUI();
 }
 
 // AUTO-FIRE
@@ -1226,6 +1519,7 @@ function toggleAutoFire(){
     const toggle = document.getElementById('setting-autofire');
     if(toggle) toggle.classList.toggle('on', settings.autoFire);
     showNotification(`AUTO FIRE ${settings.autoFire ? 'ON' : 'OFF'}`, 'info');
+    tn(settings.autoFire ? 'noti_autofire_on' : 'noti_autofire_off', 'info');
 }
 
 // TUTORIAL
@@ -1246,14 +1540,10 @@ function closeTutorial(){
 
 // PAUSE SETTINGS
 function openPauseSettings(){
+    settingsOpenedFrom = 'pause-screen';
     document.getElementById('pause-screen').style.display='none';
     document.getElementById('settings-screen').style.display='flex';
     initSettingsUI();
-    // When closing settings from pause, go back to pause
-    closeSettings = function(){
-        document.getElementById('settings-screen').style.display='none';
-        document.getElementById('pause-screen').style.display='flex';
-    };
 }
 // Normal closeSettings behavior (restored by backToHub when overridden by openPauseSettings)
 
@@ -1427,7 +1717,7 @@ function claimDailyReward(){
         localStorage.setItem('lastDailyClaim', now);
         localStorage.setItem('dailyClaimCount', dailyClaimCount);
         showCustomAlert(`🎁 זכית ב-${reward} GEMSTONES! 🎁\nבוא שוב מחר לפרס נוסף! (${dailyClaimCount} total claims)`);
-        showNotification(`🎁 Daily Reward: +${reward} GEMSTONES!`, 'success');
+        tn('noti_daily_reward', 'success', reward);
         updateHubUI();
         checkAchievements();
     } else {
@@ -1466,7 +1756,7 @@ function updateDailyMissionProgress(type, amount = 1){
                 m.completed = true;
                 gemstones += m.reward;
                 saveGemstones();
-                showNotification(`✅ Mission Complete: ${m.name}! +${m.reward} GEMSTONES!`, 'success');
+                tn('noti_mission_complete', 'success', m.name, m.reward);
             }
         }
     }
@@ -1508,7 +1798,7 @@ function addRankXP(amount){
         rankXP -= req;
         currentRank++;
         req = RANK_REQUIREMENTS[currentRank] || (currentRank * 500);
-        showNotification(`🏆 RANK UP! Reached Rank ${currentRank}! +${RANK_BONUS[currentRank]}% bonus!`, 'success');
+        tn('noti_rank_up', 'success', currentRank, RANK_BONUS[currentRank]);
     }
     localStorage.setItem('currentRank', currentRank);
     localStorage.setItem('rankXP', rankXP);
@@ -1526,7 +1816,7 @@ function updateRankUI(){
 
 // SPECIAL ITEMS
 let stardustPurchased = localStorage.getItem('stardustPurchased') === 'true';
-let guardianAngelCount = parseInt(localStorage.getItem('guardianAngelCount')) || 3;
+let guardianAngelCount = parseInt(localStorage.getItem('guardianAngelCount')) || 0;
 let powerCoreCount = parseInt(localStorage.getItem('powerCoreCount')) || 0;
 let cosmicEssenceCount = parseInt(localStorage.getItem('cosmicEssenceCount')) || 0;
 let ironWillPurchased = localStorage.getItem('ironWillPurchased') === 'true';
@@ -1758,7 +2048,7 @@ let updateLogData = [
     },
     {
         version: 'v2.0',
-        date: new Date().toLocaleDateString(),
+        date: '2024-12-01',
         changes: [
             'Site fixed and deployed',
             'Added 5 new rare abilities: Shockwave Blast, Regeneration Aura, Time Slow/Phase, Gravity Bomb, Lightning Strike',
@@ -1768,7 +2058,7 @@ let updateLogData = [
     },
     {
         version: 'v10.5',
-        date: '',
+        date: '2025-01-15',
         changes: [
             '2 new events! DOPPELGANGER + SUPERNOVA!',
             '15 new achievements! (310+ total!)',
@@ -1782,7 +2072,7 @@ let updateLogData = [
     },
     {
         version: 'v10.0',
-        date: '',
+        date: '2025-01-01',
         changes: [
             '10 new events! STARFALL, INFERNO, CHAIN LIGHTNING, BARRIER, SOUL REAPER, GAMBLER, VORTEX, KING\'S BLESSING, PRISM, ABYSS!',
             '30 new achievements!',
@@ -1792,17 +2082,17 @@ let updateLogData = [
     },
     {
         version: 'v9.1',
-        date: '',
+        date: '2024-11-20',
         changes: ['Game crash bug fix']
     },
     {
         version: 'v8.0',
-        date: '',
+        date: '2024-11-01',
         changes: ['Daily reward + 3 new events']
     },
     {
         version: 'v1.0',
-        date: '',
+        date: '2024-10-01',
         changes: ['Initial launch! 9 events, 100 achievements']
     }
 ];
@@ -1869,17 +2159,16 @@ function buySpecialItem(item){
             showCustomAlert(`לא מספיק קרדיטים! צריך 5000c, יש לך ${totalCoins}c`);
         }
     } else if(item === 'guardian'){
-        if(guardianAngelCount <= 0){
-            showCustomAlert('🛡️ אזלו לך מלאכי המוות! אין יותר.');
+        if(guardianAngelCount >= 3){
+            showCustomAlert('🛡️ You already have maximum Guardian Angel charges (3/3)!');
             return;
         }
         if(totalCoins >= 3000){
             totalCoins -= 3000;
-            guardianAngelCount--;
+            guardianAngelCount++;
             localStorage.setItem('guardianAngelCount', guardianAngelCount);
-            document.getElementById('guardian-count').innerText = guardianAngelCount;
-            showCustomAlert(`🛡️ GUARDIAN ANGEL נרכש! (נותרו ${guardianAngelCount}/3)\nמעניק חסינות למוות פעם אחת!`);
-            showNotification(`🛡️ Guardian Angel purchased! (${guardianAngelCount}/3 remaining)`, 'success');
+            showCustomAlert(`🛡️ GUARDIAN ANGEL purchased! (${guardianAngelCount}/3 charges)\nGrants death immunity once!`);
+            tn('alert_guardian_bought', 'success', guardianAngelCount);
             updateShopUI();
         } else {
             showCustomAlert(`לא מספיק קרדיטים! צריך 3000c, יש לך ${totalCoins}c`);
@@ -2521,7 +2810,7 @@ function resetUpgradesOnly(){
     updateSkinProgressUI();
     updateHubUI();
     showCustomAlert(`✅ כל השדרוגים אופסו!\n💰 קיבלת חזרה ${formatNumber(refund)} קרדיטים!\nסך קרדיטים נוכחי: ${formatNumber(totalCoins)}`);
-    showNotification(`🔄 Upgrades reset! Refunded ${formatNumber(refund)} credits`, 'info');
+    tn('noti_reset', 'info', formatNumber(refund));
 }
 
 // GAME STATE VARIABLES
@@ -2916,7 +3205,10 @@ const ACHIEVEMENTS_LIST = [
     {id:'damage_god', name:'DAMAGE GOD', desc:'Deal 100,000,000 total damage', gems:1000, difficulty:'mythic'},
     {id:'perfect_game_plus', name:'PERFECT GAME PLUS', desc:'Complete a game without taking any damage on wave 50+', gems:500, difficulty:'mythic'},
     {id:'ultimate_collector', name:'ULTIMATE COLLECTOR', desc:'Own all skins', gems:2000, difficulty:'mythic'},
-    {id:'absolute_perfection', name:'ABSOLUTE PERFECTION', desc:'Complete all achievements!', gems:10000, difficulty:'mythic'}
+    {id:'absolute_perfection', name:'ABSOLUTE PERFECTION', desc:'Complete all achievements!', gems:10000, difficulty:'mythic'},
+    {id:'streak_3', name:'DEDICATED', desc:'Play 3 days in a row', gems:30, difficulty:'easy'},
+    {id:'streak_7', name:'COMMITTED', desc:'Play 7 days in a row', gems:80, difficulty:'medium'},
+    {id:'streak_30', name:'LOYAL WARRIOR', desc:'Play 30 days in a row', gems:300, difficulty:'extreme'}
 ];
 
 function getAchievementProgressValue(id){
@@ -3066,6 +3358,9 @@ function getAchievementProgressValue(id){
     if(id==='perfect_game_plus') return (wave>=50 && health===maxHealth);
     if(id==='ultimate_collector') return ownedSkins.blue && ownedSkins.purple && ownedSkins.gold && ownedSkins.rainbow && ownedSkins.ultra && ownedSkins.legend;
     if(id==='absolute_perfection') return ACHIEVEMENTS_LIST.every(a => achievements[a.id]===true);
+    if(id==='streak_3') return dailyStreak>=3;
+    if(id==='streak_7') return dailyStreak>=7;
+    if(id==='streak_30') return dailyStreak>=30;
     return false;
 }
 
@@ -3236,7 +3531,10 @@ function getAchievementProgress(achId){
         'combo_master_50': {current: maxCombo, target: 50},
         'combo_master_100': {current: maxCombo, target: 100},
         'damage_dealer': {current: totalDamageDealt, target: 1000000},
-        'damage_god': {current: totalDamageDealt, target: 100000000}
+        'damage_god': {current: totalDamageDealt, target: 100000000},
+        'streak_3': {current: Math.min(dailyStreak,3), target: 3},
+        'streak_7': {current: Math.min(dailyStreak,7), target: 7},
+        'streak_30': {current: Math.min(dailyStreak,30), target: 30}
     };
     return progressMap[achId] || {current: achievements[achId]?1:0, target: 1};
 }
@@ -4325,6 +4623,17 @@ function quitToMenu(){
     playBackgroundMusic('menu');
     
     gameState='MENU';isPaused=false;
+
+    // Save earned credits before quitting
+    const earned = Math.floor(score / 10);
+    totalCoins += earned;
+    totalKills += kills;
+    if(score > hiScore) hiScore = score;
+    localStorage.setItem('totalCoins', totalCoins);
+    localStorage.setItem('hiScore', hiScore);
+    localStorage.setItem('totalKills', totalKills);
+    if(earned > 0) tn('noti_credits_saved', 'success', formatNumber(earned));
+
     gameLoopRunning = false;
     if(player) player=null;
     if(timerInterval) clearInterval(timerInterval);
@@ -4338,12 +4647,8 @@ function quitToMenu(){
     document.getElementById('crosshair').style.display='none';
     document.getElementById('auto-fire-btn').style.display='none';
     document.getElementById('fps-counter').style.display='none';
-    document.getElementById('main-hub').style.display='flex';
-    updateHubUI();
-    
-    let statViewCount = parseInt(localStorage.getItem('statViewCount')) || 0;
-    statViewCount++;
-    localStorage.setItem('statViewCount', statViewCount);
+    document.getElementById('start-screen').style.display='flex';
+    updateMainMenuUI();
 }
 
 function triggerReboot(){ 
@@ -4379,6 +4684,7 @@ function activateOverdrive(){
     if(player && player.x && player.y) floats.push({txt:'⚡ OVERDRIVE!',x:player.x-50,y:player.y-20,l:1.5,c:'#ff00ff',size:24});
     checkAchievements();
     showNotification('⚡ Overdrive activated!', 'success');
+    tn('noti_overdrive', 'success');
 }
 
 function gameOver(){
@@ -4389,7 +4695,7 @@ function gameOver(){
         health = maxHealth;
         if(player) player.invincibleTimer = 180;
         showCustomAlert(`🛡️ GUARDIAN ANGEL saved you! (${guardianAngelCount}/3 remaining)`);
-        showNotification(`🛡️ Guardian Angel saved you! (${guardianAngelCount}/3 left)`, 'success');
+        tn('noti_guardian_saved', 'success', guardianAngelCount);
         updateShopUI();
         return;
     }
@@ -5067,6 +5373,92 @@ window.addEventListener('keydown',e=>{
 });
 
 // INIT
+
+// DAILY STREAK SYSTEM
+let dailyStreak = parseInt(localStorage.getItem('dailyStreak')) || 0;
+let lastPlayDate = localStorage.getItem('lastPlayDate') || '';
+let streakRewardClaimed = localStorage.getItem('streakRewardClaimed') === 'true';
+
+function checkDailyStreak(){
+    const today = new Date().toDateString();
+    const yesterday = new Date(Date.now() - 86400000).toDateString();
+
+    if(lastPlayDate === today) return; // Already played today
+
+    if(lastPlayDate === yesterday){
+        // Streak continues
+        dailyStreak++;
+    } else if(lastPlayDate !== ''){
+        // Streak broken
+        dailyStreak = 1;
+    } else {
+        // First time ever
+        dailyStreak = 1;
+    }
+
+    lastPlayDate = today;
+    streakRewardClaimed = false;
+    localStorage.setItem('dailyStreak', dailyStreak);
+    localStorage.setItem('lastPlayDate', lastPlayDate);
+    localStorage.setItem('streakRewardClaimed', 'false');
+
+    updateStreakUI();
+    showStreakPopup();
+}
+
+function getStreakReward(streak){
+    if(streak >= 10) return { credits: 1500, gems: 300, lootbox: 'rare', label: '10+ Day Streak!' };
+    if(streak >= 7) return { credits: 1000, gems: 200, lootbox: 'common', label: '7 Day Streak!' };
+    if(streak >= 5) return { credits: 500, gems: 100, lootbox: null, label: '5 Day Streak!' };
+    if(streak >= 3) return { credits: 200, gems: 50, lootbox: null, label: '3 Day Streak!' };
+    return { credits: 100, gems: 0, lootbox: null, label: 'Day 1' };
+}
+
+function showStreakPopup(){
+    if(streakRewardClaimed) return;
+    const reward = getStreakReward(dailyStreak);
+    document.getElementById('streak-popup-count').textContent = dailyStreak;
+    document.getElementById('streak-popup-subtitle').textContent = dailyStreak === 1 ? t('streak_title').toLowerCase() + '!' : 'days in a row!';
+
+    let rewardsHtml = '';
+    if(reward.credits > 0) rewardsHtml += `<div class="streak-reward-item">💰 +${formatNumber(reward.credits)} Credits</div>`;
+    if(reward.gems > 0) rewardsHtml += `<div class="streak-reward-item">💎 +${reward.gems} Gemstones</div>`;
+    if(reward.lootbox) rewardsHtml += `<div class="streak-reward-item">📦 +1 ${reward.lootbox.toUpperCase()} Lootbox</div>`;
+    document.getElementById('streak-popup-rewards').innerHTML = rewardsHtml;
+    document.getElementById('streak-popup').style.display = 'flex';
+}
+
+function claimStreakReward(){
+    if(streakRewardClaimed) return;
+    const reward = getStreakReward(dailyStreak);
+
+    totalCoins += reward.credits;
+    localStorage.setItem('totalCoins', totalCoins);
+    if(reward.gems > 0){ gemstones += reward.gems; saveGemstones(); }
+    if(reward.lootbox){ openLootbox(reward.lootbox); }
+
+    streakRewardClaimed = true;
+    localStorage.setItem('streakRewardClaimed', 'true');
+    document.getElementById('streak-popup').style.display = 'none';
+
+    if(reward.credits > 0) showNotification(`🔥 Streak Day ${dailyStreak}: +${formatNumber(reward.credits)} credits!`, 'success');
+    if(reward.gems > 0) showNotification(`🔥 Streak Day ${dailyStreak}: +${reward.gems} gemstones!`, 'success');
+
+    if(typeof updateHubUI === 'function') updateHubUI();
+    updateStreakUI();
+    if(typeof checkAchievements === 'function') checkAchievements();
+}
+
+function updateStreakUI(){
+    const container = document.getElementById('streak-badge-container');
+    if(!container) return;
+    if(dailyStreak > 0){
+        container.innerHTML = `<div class="streak-badge">🔥 ${dailyStreak} <span id="streak-day-text">${t('streak_day')}</span></div>`;
+    } else {
+        container.innerHTML = '';
+    }
+}
+
 for(let i=0;i<90;i++) stars.push({x:Math.random()*(window.innerWidth||800), y:Math.random()*(window.innerHeight||600), v:Math.random()*2.2+0.8});
 runLoader('loader-init','init-fill',()=>{
     document.getElementById('main-hub').style.display='flex';
@@ -5083,6 +5475,7 @@ runLoader('loader-init','init-fill',()=>{
     checkSkinUnlock();
     updateRankUI();
     initSettingsUI();
+    checkDailyStreak();
 });
 
 // Initialize music on first user interaction
@@ -5100,6 +5493,15 @@ function initMusicOnFirstInteraction() {
 }
 document.body.addEventListener('click', initMusicOnFirstInteraction);
 document.body.addEventListener('touchstart', initMusicOnFirstInteraction);
+</script>
+
+<div id="streak-popup" class="streak-popup">
+    <h2>🔥 <span id="streak-popup-title">DAILY STREAK</span></h2>
+    <div id="streak-popup-count" style="font-size:36px;color:#ff6600;font-weight:900;"></div>
+    <div style="font-size:12px;color:#aaa;" id="streak-popup-subtitle">days in a row!</div>
+    <div id="streak-popup-rewards"></div>
+    <button class="streak-claim-btn" onclick="claimStreakReward()" id="streak-claim-btn">CLAIM REWARD</button>
+</div>
 </script>
 </body>
 </html>
